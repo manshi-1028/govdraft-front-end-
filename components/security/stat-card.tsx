@@ -1,4 +1,5 @@
 import { ProgressRing } from '@/components/ui/progress-ring'
+import { AnimatedScore } from '@/components/security/animated-score'
 import type { SecurityMetric } from '@/lib/mock-data'
 
 export function StatCard({ metric }: { metric: SecurityMetric }) {
@@ -19,7 +20,7 @@ export function StatCard({ metric }: { metric: SecurityMetric }) {
         {metric.label}
       </p>
       <p className="mt-1.5 font-mono text-[22px] leading-none font-medium tracking-tight text-foreground">
-        {metric.value}
+        {metric.id === 'security-score' ? <AnimatedScore /> : metric.value}
       </p>
       <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{metric.detail}</p>
     </div>

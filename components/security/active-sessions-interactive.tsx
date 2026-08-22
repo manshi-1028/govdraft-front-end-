@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, ArrowUpDown, Globe, Smartphone, Monitor, LogOut } from "lucide-react";
+import { useToast, RevokeDrawer } from "@/components/ui/toast-drawer-system";
 
 interface Session {
   id: string;
@@ -25,10 +26,13 @@ const mockSessions: Session[] = [
 ];
 
 export function ActiveSessionsInteractive() {
+  const { addToast } = useToast();
   const [sessions, setSessions] = useState<Session[]>(mockSessions);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<keyof Session>("createdAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedSession, setSelectedSession] = useState<Session | null>(null);
 
   const filteredSessions = useMemo(() => {
     return sessions.filter((session) => {
@@ -60,12 +64,29 @@ export function ActiveSessionsInteractive() {
     }
   };
 
-  const handleRevoke = (id: string) => {
-    setSessions((prev) => prev.filter((s) => s.id !== id));
+  const handleRevoke = (session: Session) => {
+    setSelectedSession(session);
+    setDrawerOpen(true);
+  };
+
+  const confirmRevoke = () => {
+    if (!selectedSession) return;
+    setSessions((prev) => prev.filter((s) => s.id !== selectedSession.id));
+    addToast(
+      "Session revoked",
+      "success",
+      `Family ${selectedSession.sessionFamilyId.slice(0, 8)}... invalidated`
+    );
   };
 
   const handleLogoutAll = () => {
+    const count = sessions.filter((s) => !s.isCurrentDevice).length;
     setSessions((prev) => prev.filter((s) => s.isCurrentDevice));
+    addToast(
+      "All other devices logged out",
+      "info",
+      `${count} session${count !== 1 ? "s" : ""} invalidated`
+    );
   };
 
   const getDeviceIcon = (browser: string) => {
@@ -130,7 +151,7 @@ export function ActiveSessionsInteractive() {
                       {session.isCurrentDevice ? (
                         <span className="text-xs text-white/30">This Device</span>
                       ) : (
-                        <button onClick={() => handleRevoke(session.id)}
+                        <button onClick={() => handleRevoke(session)}
                           className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all border border-transparent hover:border-red-500/20">
                           <X className="w-3 h-3" /> Revoke
                         </button>
@@ -144,6 +165,13 @@ export function ActiveSessionsInteractive() {
         </div>
         {sortedSessions.length === 0 && <div className="py-12 text-center text-white/30 text-sm">No sessions found matching your search.</div>}
       </div>
+
+      <RevokeDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        onConfirm={confirmRevoke}
+        sessionInfo={selectedSession}
+      />
     </div>
   );
 }
