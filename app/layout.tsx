@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import { ToastProvider } from "@/components/ui/toast-drawer-system";
 import { AuroraBackground } from "@/components/aurora-background"
 
 const inter = Inter({
@@ -52,10 +53,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`bg-background ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="text-foreground font-sans antialiased"><AuroraBackground />
+      <body className="text-foreground font-sans antialiased"><AuroraBackground /><ToastProvider>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+      </ToastProvider></body>
     </html>
   )
 }
