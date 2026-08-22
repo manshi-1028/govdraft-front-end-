@@ -19,7 +19,11 @@ export function ActiveSessions() {
             Manage devices and authentication sessions currently associated with your account.
           </p>
         </div>
-        <Button variant="outline" size="sm" className="self-start">
+        <Button
+          variant="outline"
+          size="sm"
+          className="subtle-button self-start"
+        >
           <LogOut aria-hidden />
           Logout all other devices
         </Button>

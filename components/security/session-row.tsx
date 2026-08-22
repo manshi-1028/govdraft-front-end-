@@ -27,8 +27,11 @@ export function SessionRow({ session, onRevoke }: SessionRowProps) {
   return (
     <tr
       className={cn(
-        'group/row border-b border-white/[0.06] transition-colors last:border-b-0 hover:bg-white/[0.02]',
-        session.isCurrent && 'bg-primary/[0.04]',
+        'group/row border-b border-white/[0.06] last:border-b-0',
+        '[&>td]:transition-colors [&>td]:duration-150 [&>td]:ease-in-out',
+        session.isCurrent
+          ? '[&>td]:bg-primary/[0.04] [&:hover>td]:bg-primary/[0.09]'
+          : '[&:hover>td]:bg-white/[0.05]',
       )}
     >
       <td className="relative py-3.5 pr-4 pl-6">
@@ -62,7 +65,7 @@ export function SessionRow({ session, onRevoke }: SessionRowProps) {
             variant="ghost"
             size="sm"
             onClick={() => onRevoke?.(session.id)}
-            className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+            className="revoke-button text-muted-foreground"
           >
             <X aria-hidden />
             Revoke
@@ -78,8 +81,8 @@ export function SessionCard({ session, onRevoke }: SessionRowProps) {
   return (
     <div
       className={cn(
-        'relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-4',
-        session.isCurrent && 'border-primary/20 bg-primary/[0.05]',
+        'relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 transition-colors duration-150 ease-in-out hover:border-white/[0.14] hover:bg-white/[0.05]',
+        session.isCurrent && 'border-primary/20 bg-primary/[0.05] hover:border-primary/20 hover:bg-primary/[0.08]',
       )}
     >
       {session.isCurrent ? (
@@ -116,7 +119,7 @@ export function SessionCard({ session, onRevoke }: SessionRowProps) {
             variant="ghost"
             size="sm"
             onClick={() => onRevoke?.(session.id)}
-            className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+            className="revoke-button text-muted-foreground"
           >
             <X aria-hidden />
             Revoke

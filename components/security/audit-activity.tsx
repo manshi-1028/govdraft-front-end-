@@ -21,7 +21,11 @@ export function AuditActivity() {
         <AuditTimeline events={auditEvents} />
 
         <div className="flex justify-center border-t border-white/[0.07] pt-4">
-          <Button variant="ghost" size="sm">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="subtle-button"
+          >
             Load more events
           </Button>
         </div>

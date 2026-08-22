@@ -29,10 +29,10 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                 onClick={onNavigate}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'group relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors',
+                  'group relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors duration-150 ease-in-out',
                   isActive
                     ? 'border border-primary/20 bg-linear-100 from-primary/16 to-accent/16 text-foreground'
-                    : 'border border-transparent text-muted-foreground hover:bg-white/[0.04] hover:text-foreground',
+                    : 'nav-item-hover border border-transparent text-muted-foreground',
                 )}
               >
                 {isActive ? (
@@ -45,7 +45,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                   aria-hidden
                   className={cn(
                     'size-4 shrink-0 transition-colors',
-                    isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground',
+                    isActive ? 'text-primary' : 'text-muted-foreground',
                   )}
                 />
                 <span className="truncate">{item.label}</span>

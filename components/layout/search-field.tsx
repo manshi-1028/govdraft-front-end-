@@ -15,7 +15,7 @@ export function SearchField({ className }: { className?: string }) {
         id="workspace-search"
         type="search"
         placeholder="Search sessions, audit events, documents..."
-        className="h-9 w-full rounded-[10px] border border-white/10 bg-white/[0.04] pr-14 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:bg-white/[0.06]"
+        className="search-input h-9 w-full rounded-[10px] border border-white/10 bg-white/[0.04] pr-14 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground/70"
       />
       <kbd
         aria-hidden
