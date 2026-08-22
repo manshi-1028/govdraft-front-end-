@@ -1,4 +1,5 @@
 import {
+  Brain,
   FileText,
   LayoutDashboard,
   PencilRuler,
@@ -21,5 +22,6 @@ export const navItems: NavItem[] = [
   { label: 'Drafts', href: '/drafts', icon: PencilRuler, badge: '12' },
   { label: 'Security', href: '/security', icon: ShieldCheck },
   { label: 'Audit Logs', href: '/audit-logs', icon: ScrollText },
+  { label: 'Intelligence', href: '/intelligence', icon: Brain },
   { label: 'Settings', href: '/settings', icon: Settings },
 ]
