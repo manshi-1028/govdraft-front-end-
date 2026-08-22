@@ -1,6 +1,6 @@
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { MobileNav } from '@/components/layout/mobile-nav'
-import { NotificationsMenu } from '@/components/layout/notifications-menu'
+import { NotificationCenter } from '@/components/ui/notification-center'
 import { SearchField } from '@/components/layout/search-field'
 import { SystemStatus } from '@/components/layout/system-status'
 import { currentUser } from '@/lib/mock-data'
@@ -21,7 +21,7 @@ export function Topbar({ breadcrumb }: TopbarProps) {
           <div className="hidden sm:block">
             <SystemStatus />
           </div>
-          <NotificationsMenu />
+          <NotificationCenter />
           <button
             type="button"
             aria-label={`Account menu for ${currentUser.name}`}
