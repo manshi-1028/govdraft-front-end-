@@ -19,7 +19,7 @@ export const navItems: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Documents', href: '/documents', icon: FileText },
   { label: 'Drafts', href: '/drafts', icon: PencilRuler, badge: '12' },
-  { label: 'Security', href: '/', icon: ShieldCheck },
+  { label: 'Security', href: '/security', icon: ShieldCheck },
   { label: 'Audit Logs', href: '/audit-logs', icon: ScrollText },
   { label: 'Settings', href: '/settings', icon: Settings },
 ]
