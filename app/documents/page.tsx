@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { FileText, FileSpreadsheet, FileImage, Search, Filter, Plus, MoreHorizontal, Clock, User, Download } from "lucide-react";
+import { motion } from "motion/react";
+import { FileText, FileSpreadsheet, FileImage, Search, Plus, MoreHorizontal, Clock, User, Download } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 
 interface Document {
   id: string;
@@ -51,25 +52,25 @@ export default function DocumentsPage() {
   });
 
   return (
-    <div className="min-h-screen">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Documents</h1>
-        <p className="text-white/50">Manage, review, and track document workflows across your workspace.</p>
-      </div>
+    <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
+      <PageHeader
+        title="Documents"
+        subtitle="Manage, review, and track document workflows across your workspace."
+      />
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 mb-8">
         {[
-          { label: "Total Documents", value: "142", icon: FileText, color: "cyan" },
-          { label: "Under Review", value: "12", icon: Clock, color: "amber" },
-          { label: "Approved", value: "98", icon: FileText, color: "emerald" },
-          { label: "Drafts", value: "32", icon: FileText, color: "slate" },
+          { label: "Total Documents", value: "142", icon: FileText, iconBg: "bg-cyan-500/10", iconColor: "text-cyan-400" },
+          { label: "Under Review", value: "12", icon: Clock, iconBg: "bg-amber-500/10", iconColor: "text-amber-400" },
+          { label: "Approved", value: "98", icon: FileText, iconBg: "bg-emerald-500/10", iconColor: "text-emerald-400" },
+          { label: "Drafts", value: "32", icon: FileText, iconBg: "bg-slate-500/10", iconColor: "text-slate-400" },
         ].map((stat, i) => (
           <motion.div key={stat.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.35 }}
             className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
             <div className="flex items-center gap-3 mb-3">
-              <div className={`w-9 h-9 rounded-lg bg-${stat.color}-500/10 flex items-center justify-center`}>
-                <stat.icon className={`w-4 h-4 text-${stat.color}-400`} />
+              <div className={`w-9 h-9 rounded-lg ${stat.iconBg} flex items-center justify-center`}>
+                <stat.icon className={`w-4 h-4 ${stat.iconColor}`} />
               </div>
             </div>
             <p className="text-[11px] font-medium text-white/40 uppercase tracking-wider mb-1">{stat.label}</p>
@@ -156,6 +157,6 @@ export default function DocumentsPage() {
           <div className="py-16 text-center text-white/30 text-sm">No documents found matching your criteria.</div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

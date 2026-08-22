@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Search, Filter, Download, Shield, Clock, User, FileText, Lock, RefreshCw, AlertTriangle } from "lucide-react";
+import { motion } from "motion/react";
+import { Search, Download, Shield, FileText, Lock, RefreshCw, AlertTriangle } from "lucide-react";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 
 interface AuditEvent {
   id: string;
@@ -54,14 +56,14 @@ export default function AuditLogsPage() {
   });
 
   return (
-    <div className="min-h-screen">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Audit Logs</h1>
-        <p className="text-white/50">Complete security and activity audit trail for your workspace.</p>
-      </div>
+    <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Audit Logs' }]}>
+      <PageHeader
+        title="Audit Logs"
+        subtitle="Complete security and activity audit trail for your workspace."
+      />
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 mb-8">
         {[
           { label: "Total Events", value: "1,247", color: "cyan" },
           { label: "Last 24h", value: "48", color: "emerald" },
@@ -148,6 +150,6 @@ export default function AuditLogsPage() {
           <div className="py-16 text-center text-white/30 text-sm">No audit events match your criteria.</div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }
