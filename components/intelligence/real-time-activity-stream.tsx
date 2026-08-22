@@ -1,0 +1,169 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { Activity, FileText, UserPlus, Lock, Edit3, Share2, Download, Eye, CheckCircle2, Clock } from "lucide-react";
+import { useState, useEffect } from "react";
+
+interface ActivityEvent {
+  id: string;
+  type: "created" | "edited" | "viewed" | "shared" | "downloaded" | "approved" | "login" | "classified";
+  user: {
+    name: string;
+    avatar: string;
+    department: string;
+  };
+  document?: string;
+  details: string;
+  timestamp: string;
+  classification?: string;
+}
+
+const initialEvents: ActivityEvent[] = [
+  {
+    id: "1",
+    type: "edited",
+    user: { name: "Priya Sharma", avatar: "PS", department: "MeitY" },
+    document: "IT Security Policy v4.0",
+    details: "Modified Section 3.2 — added TOP SECRET classification",
+    timestamp: "2 min ago",
+    classification: "TOP SECRET",
+  },
+  {
+    id: "2",
+    type: "approved",
+    user: { name: "Dr. Sunita Menon", avatar: "SM", department: "Cabinet Secretariat" },
+    document: "Defence Procurement Guidelines",
+    details: "Approved for ministerial sign-off",
+    timestamp: "5 min ago",
+    classification: "SECRET",
+  },
+  {
+    id: "3",
+    type: "viewed",
+    user: { name: "Rajesh Kumar", avatar: "RK", department: "MoD" },
+    document: "Annual Budget Proposal FY25",
+    details: "Accessed from National Data Centre, Delhi",
+    timestamp: "12 min ago",
+    classification: "CONFIDENTIAL",
+  },
+  {
+    id: "4",
+    type: "classified",
+    user: { name: "Ananya Patel", avatar: "AP", department: "Legal" },
+    document: "Cabinet Meeting Minutes",
+    details: "Upgraded from SECRET to TOP SECRET",
+    timestamp: "18 min ago",
+    classification: "TOP SECRET",
+  },
+  {
+    id: "5",
+    type: "shared",
+    user: { name: "Vikram Rao", avatar: "VR", department: "DRDO" },
+    document: "Research Contract Template",
+    details: "Shared with 3 external vendors (NDA signed)",
+    timestamp: "25 min ago",
+    classification: "CONFIDENTIAL",
+  },
+  {
+    id: "6",
+    type: "login",
+    user: { name: "Shri Ramesh Iyer", avatar: "RI", department: "Ministry of IT" },
+    details: "Logged in from secure terminal — IP verified",
+    timestamp: "32 min ago",
+  },
+  {
+    id: "7",
+    type: "downloaded",
+    user: { name: "CBI Officer", avatar: "CB", department: "CBI" },
+    document: "Investigation Cooperation Framework",
+    details: "Downloaded with audit watermark",
+    timestamp: "45 min ago",
+    classification: "SECRET",
+  },
+  {
+    id: "8",
+    type: "created",
+    user: { name: "Finance Dept", avatar: "FD", department: "Ministry of Finance" },
+    document: "Q3 Expenditure Report",
+    details: "New document created from template",
+    timestamp: "1 hour ago",
+    classification: "INTERNAL",
+  },
+];
+
+const eventConfig = {
+  created: { icon: <FileText className="w-4 h-4" />, color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
+  edited: { icon: <Edit3 className="w-4 h-4" />, color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
+  viewed: { icon: <Eye className="w-4 h-4" />, color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/20" },
+  shared: { icon: <Share2 className="w-4 h-4" />, color: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/20" },
+  downloaded: { icon: <Download className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
+  approved: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
+  login: { icon: <UserPlus className="w-4 h-4" />, color: "text-white/60", bg: "bg-white/5", border: "border-white/10" },
+  classified: { icon: <Lock className="w-4 h-4" />, color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20" },
+};
+
+const classificationColors = {
+  PUBLIC: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  INTERNAL: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+  CONFIDENTIAL: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  SECRET: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+  "TOP SECRET": "text-violet-400 bg-violet-500/10 border-violet-500/20",
+};
+
+export function RealTimeActivityStream() {
+  const [events, setEvents] = useState<ActivityEvent[]>(initialEvents);
+  const [filter, setFilter] = useState<string>("all");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (Math.random() > 0.6) {
+        const types: ActivityEvent["type"][] = ["viewed", "edited", "shared", "downloaded", "login"];
+        const newEvent: ActivityEvent = {
+          id: Date.now().toString(),
+          type: types[Math.floor(Math.random() * types.length)],
+          user: {
+            name: ["Amit Shah", "Nirmala Sitharaman", "Rajnath Singh", "Piyush Goyal"][Math.floor(Math.random() * 4)],
+            avatar: "AS",
+            department: ["MHA", "MoF", "MoD", "MoC"][Math.floor(Math.random() * 4)],
+          },
+          document: ["Policy Draft", "Budget Sheet", "Security Memo", "Contract"][Math.floor(Math.random() * 4)],
+          details: "Automated activity detected",
+          timestamp: "Just now",
+          classification: ["INTERNAL", "CONFIDENTIAL", "SECRET"][Math.floor(Math.random() * 3)],
+        };
+        setEvents((prev) => [newEvent, ...prev].slice(0, 12));
+      }
+    }, 12000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const filtered = filter === "all" ? events : events.filter((e) => e.type === filter);
+
+  const filterOptions = [
+    { key: "all", label: "All", count: events.length },
+    { key: "edited", label: "Edits", count: events.filter((e) => e.type === "edited").length },
+    { key: "viewed", label: "Views", count: events.filter((e) => e.type === "viewed").length },
+    { key: "shared", label: "Shares", count: events.filter((e) => e.type === "shared").length },
+    { key: "approved", label: "Approvals", count: events.filter((e) => e.type === "approved").length },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Activity className="w-5 h-5 text-cyan-400" />
+          <h3 className="text-lg font-semibold text-white">Real-Time Activity Stream</h3>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+          </span>
+        </div>
+        <span className="text-xs text-white/40 font-mono">{events.length} events</span>
+      </div>
+
+      <div className="flex gap-1 overflow-x-auto pb-1">
+        {filterOptions.map((opt) => (
+          <button
+            key={opt.key}
+            onClick={() => setFilter(opt.key)}
+            className={`flex items-center gap-1.5 text-[11px] px-3 py-1.5
