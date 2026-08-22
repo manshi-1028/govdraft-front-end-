@@ -13,7 +13,7 @@ const columns = [
   { key: 'created', label: 'Created At' },
   { key: 'lastActive', label: 'Last Active' },
   { key: 'status', label: 'Status' },
-  { key: 'action', label: '', srLabel: 'Action' },
+  { key: 'action', label: 'Action' },
 ] as const
 
 export function SessionTable({ sessions, onRevoke }: SessionTableProps) {
@@ -30,11 +30,7 @@ export function SessionTable({ sessions, onRevoke }: SessionTableProps) {
                   scope="col"
                   className="px-4 py-3 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase first:pl-6 last:pr-6 last:text-right"
                 >
-                  {'srLabel' in column && column.srLabel ? (
-                    <span className="sr-only">{column.srLabel}</span>
-                  ) : (
-                    column.label
-                  )}
+                  {column.label}
                 </th>
               ))}
             </tr>

@@ -4,11 +4,12 @@ interface ProgressRingProps {
   size?: number
 }
 
-export function ProgressRing({ value, label, size = 34 }: ProgressRingProps) {
-  const stroke = 3
+export function ProgressRing({ value, label, size = 40 }: ProgressRingProps) {
+  const stroke = 4
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - Math.min(Math.max(value, 0), 100) / 100)
+  const clamped = Math.min(Math.max(value, 0), 100)
+  const offset = circumference * (1 - clamped / 100)
 
   return (
     <svg
@@ -25,7 +26,7 @@ export function ProgressRing({ value, label, size = 34 }: ProgressRingProps) {
         r={radius}
         fill="none"
         strokeWidth={stroke}
-        className="stroke-white/10"
+        className="stroke-white/[0.06]"
       />
       <circle
         cx={size / 2}
