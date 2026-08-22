@@ -7,52 +7,42 @@ export function AuroraBackground() {
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
       {/* Base dark background */}
       <div className="absolute inset-0 bg-[#030712]" />
-
-      {/* Animated aurora layers using CSS */}
+      
+      {/* Animated aurora layers */}
       <div className="absolute inset-0">
         {/* Purple aurora */}
         <div 
-          className="absolute w-[800px] h-[600px] rounded-full opacity-20 blur-[120px]"
+          className="absolute w-[700px] h-[500px] rounded-full blur-[60px] opacity-50"
           style={{
-            background: "radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%)",
-            top: "-10%",
+            background: "radial-gradient(circle, rgba(139,92,246,0.6) 0%, rgba(124,58,237,0.3) 40%, transparent 70%)",
+            top: "-5%",
             left: "-5%",
-            animation: "aurora-purple 20s ease-in-out infinite alternate"
+            animation: "aurora-purple 15s ease-in-out infinite alternate"
           }}
         />
-
+        
         {/* Cyan aurora */}
         <div 
-          className="absolute w-[700px] h-[500px] rounded-full opacity-15 blur-[100px]"
+          className="absolute w-[600px] h-[450px] rounded-full blur-[50px] opacity-40"
           style={{
-            background: "radial-gradient(circle, rgba(6,182,212,0.20) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(34,211,238,0.5) 0%, rgba(6,182,212,0.25) 40%, transparent 70%)",
             top: "5%",
             right: "-10%",
-            animation: "aurora-cyan 18s ease-in-out infinite alternate"
+            animation: "aurora-cyan 17s ease-in-out infinite alternate"
           }}
         />
-
+        
         {/* Rose aurora */}
         <div 
-          className="absolute w-[900px] h-[550px] rounded-full opacity-12 blur-[130px]"
+          className="absolute w-[800px] h-[500px] rounded-full blur-[70px] opacity-30"
           style={{
-            background: "radial-gradient(circle, rgba(244,63,94,0.18) 0%, transparent 70%)",
-            bottom: "-15%",
+            background: "radial-gradient(circle, rgba(251,113,133,0.45) 0%, rgba(244,63,94,0.2) 40%, transparent 70%)",
+            bottom: "-10%",
             left: "20%",
-            animation: "aurora-rose 22s ease-in-out infinite alternate"
+            animation: "aurora-rose 20s ease-in-out infinite alternate"
           }}
         />
       </div>
-
-      {/* Subtle grain/noise overlay for texture */}
-      <div 
-        className="absolute inset-0 opacity-[0.015]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "256px 256px"
-        }}
-      />
     </div>
   );
 }
