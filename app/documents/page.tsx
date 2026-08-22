@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, FileSpreadsheet, FileImage, Search, Filter, Plus, MoreHorizontal, Clock, User, Download } from "lucide-react";
+import { AppShell } from "@/components/layout/app-shell";
 
 interface Document {
   id: string;
