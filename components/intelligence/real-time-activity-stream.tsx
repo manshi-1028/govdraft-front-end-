@@ -166,4 +166,54 @@ export function RealTimeActivityStream() {
           <button
             key={opt.key}
             onClick={() => setFilter(opt.key)}
-            className={`flex items-center gap-1.5 text-[11px] px-3 py-1.5
+            className={`flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full transition-all whitespace-nowrap
+              ${filter === opt.key ? "bg-white/10 text-white border border-white/10" : "text-white/50 hover:text-white/80 hover:bg-white/5 border border-transparent"}`}
+          >
+            <span className="font-mono">{opt.count}</span>
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+        <AnimatePresence mode="popLayout">
+          {filtered.map((event) => {
+            const config = eventConfig[event.type];
+            return (
+              <motion.div
+                key={event.id}
+                layout
+                initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 20, scale: 0.95 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className={`flex items-start gap-3 p-3 rounded-xl border ${config.border} ${config.bg} backdrop-blur-sm`}
+              >
+                <div className={`mt-0.5 ${config.color}`}>{config.icon}</div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-medium text-white">{event.user.name}</span>
+                    <span className="text-[10px] text-white/30 font-mono">{event.user.department}</span>
+                    {event.classification && (
+                      <span className={`text-[9px] px-1.5 py-0.5 rounded border font-mono uppercase tracking-wider ${classificationColors[event.classification as keyof typeof classificationColors] || ""}`}>
+                        {event.classification}
+                      </span>
+                    )}
+                  </div>
+                  {event.document && (
+                    <p className="text-xs text-white/70 mt-0.5 font-medium truncate">{event.document}</p>
+                  )}
+                  <p className="text-xs text-white/50 mt-0.5">{event.details}</p>
+                  <div className="flex items-center gap-1 mt-1.5">
+                    <Clock className="w-3 h-3 text-white/30" />
+                    <span className="text-[10px] text-white/30 font-mono">{event.timestamp}</span>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
