@@ -187,4 +187,108 @@ export function NotificationCenter() {
                   className="p-1.5 rounded-lg text-white/30 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                   title="Clear all"
                 >
-                  <Trash2 className="w-
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Filter Tabs */}
+            <div className="flex gap-1 px-5 pt-3 pb-1">
+              {[
+                { key: "all", label: "All" },
+                { key: "unread", label: "Unread" },
+                { key: "security", label: "Security" },
+                { key: "approval", label: "Approvals" },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setFilter(tab.key)}
+                  className={`text-[10px] px-2.5 py-1 rounded-full border transition-all font-mono uppercase tracking-wider
+                    ${filter === tab.key
+                      ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/20"
+                      : "bg-transparent text-white/30 border-white/[0.06] hover:text-white/50 hover:bg-white/5"
+                    }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* List */}
+            <div className="max-h-[320px] overflow-y-auto px-3 py-2 space-y-1">
+              <AnimatePresence mode="popLayout">
+                {filtered.length === 0 ? (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="py-8 text-center"
+                  >
+                    <Bell className="w-8 h-8 text-white/10 mx-auto mb-2" />
+                    <p className="text-xs text-white/20">No notifications</p>
+                  </motion.div>
+                ) : (
+                  filtered.map((n) => {
+                    const cfg = typeConfig[n.type];
+                    return (
+                      <motion.div
+                        key={n.id}
+                        layout
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 20 }}
+                        onClick={() => markAsRead(n.id)}
+                        className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer group
+                          ${n.read
+                            ? "bg-transparent border-transparent hover:bg-white/[0.02]"
+                            : `${cfg.bg} ${cfg.border} hover:brightness-110`
+                          }`}
+                      >
+                        <div className={`mt-0.5 ${cfg.color}`}>{cfg.icon}</div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className={`text-xs font-medium ${n.read ? "text-white/50" : "text-white"}`}>
+                              {n.title}
+                            </span>
+                            {!n.read && (
+                              <span className={`w-1.5 h-1.5 rounded-full ${priorityDot[n.priority]}`} />
+                            )}
+                          </div>
+                          <p className={`text-[11px] mt-0.5 ${n.read ? "text-white/25" : "text-white/50"}`}>
+                            {n.message}
+                          </p>
+                          <div className="flex items-center gap-1 mt-1.5">
+                            <Clock className="w-2.5 h-2.5 text-white/20" />
+                            <span className="text-[9px] text-white/20 font-mono">{n.timestamp}</span>
+                          </div>
+                        </div>
+                        {!n.read && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              markAsRead(n.id);
+                            }}
+                            className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-white/20 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </motion.div>
+                    );
+                  })
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Footer */}
+            <div className="px-5 py-3 border-t border-white/[0.06] bg-white/[0.01] flex items-center justify-between">
+              <button className="flex items-center gap-1.5 text-[10px] text-white/30 hover:text-white/50 transition-colors font-mono">
+                <Settings className="w-3 h-3" /> Preferences
+              </button>
+              <span className="text-[9px] text-white/15 font-mono">GovDraft SIH v2.4</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
