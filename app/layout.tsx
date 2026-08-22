@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`bg-background ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-background text-foreground font-sans antialiased"><AuroraBackground />
+      <body className="text-foreground font-sans antialiased"><AuroraBackground />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
