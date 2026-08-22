@@ -22,6 +22,7 @@ import {
   StakeholderRACIMatrix,
   RegulatoryImpactAnalyzer,
   EmergencyBroadcastSystem,
+  DocumentExportWatermark,
 } from "@/components/intelligence";
 import { Brain } from "lucide-react";
 
@@ -39,7 +40,7 @@ export default function IntelligencePage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold">Intelligence Center</h1>
-            <p className="text-sm text-muted-foreground">20 AI-powered components</p>
+            <p className="text-sm text-muted-foreground">21 AI-powered components</p>
           </div>
         </div>
       </motion.div>
@@ -65,6 +66,7 @@ export default function IntelligencePage() {
         <div className="rounded-2xl border bg-card p-6"><StakeholderRACIMatrix /></div>
         <div className="rounded-2xl border bg-card p-6"><RegulatoryImpactAnalyzer /></div>
         <div className="rounded-2xl border bg-card p-6"><EmergencyBroadcastSystem /></div>
+        <div className="rounded-2xl border bg-card p-6"><DocumentExportWatermark /></div>
       </div>
     </div>
   );
