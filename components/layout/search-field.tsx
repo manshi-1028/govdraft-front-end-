@@ -5,7 +5,7 @@ export function SearchField({ className }: { className?: string }) {
   return (
     <div className={cn('relative', className)}>
       <label htmlFor="workspace-search" className="sr-only">
-        Search documents, sessions, and audit events
+        Search sessions, audit events, and documents
       </label>
       <Search
         aria-hidden
@@ -14,7 +14,7 @@ export function SearchField({ className }: { className?: string }) {
       <input
         id="workspace-search"
         type="search"
-        placeholder="Search documents, sessions, events"
+        placeholder="Search sessions, audit events, documents..."
         className="h-9 w-full rounded-[10px] border border-white/10 bg-white/[0.04] pr-14 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:bg-white/[0.06]"
       />
       <kbd

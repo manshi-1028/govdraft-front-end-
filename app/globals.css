@@ -121,9 +121,33 @@
 @utility grid-lines {
   background-image: linear-gradient(
       to right,
-      color-mix(in oklab, white 4%, transparent) 1px,
+      color-mix(in oklab, white 1.5%, transparent) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, color-mix(in oklab, white 4%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to bottom, color-mix(in oklab, white 1.5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility card-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--brand) 35%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, white 8%, transparent),
+      0 1px 2px 0 rgb(0 0 0 / 0.4),
+      0 18px 44px -24px rgb(0 0 0 / 0.7),
+      0 0 0 1px color-mix(in oklab, var(--brand) 14%, transparent),
+      0 0 24px -6px color-mix(in oklab, var(--brand) 30%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
 }

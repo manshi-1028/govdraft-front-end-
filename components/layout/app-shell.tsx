@@ -11,10 +11,10 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
   return (
     <div className="relative flex min-h-dvh">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="grid-lines absolute inset-0 opacity-40" />
-        <div className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-primary/8 blur-[140px]" />
-        <div className="absolute -top-52 right-0 size-[32rem] rounded-full bg-accent/8 blur-[150px]" />
-        <div className="absolute top-1/3 right-1/4 size-[26rem] rounded-full bg-aurora/5 blur-[160px]" />
+        <div className="grid-lines absolute inset-0 opacity-30" />
+        <div className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-primary/6 blur-[150px]" />
+        <div className="absolute -top-52 right-0 size-[32rem] rounded-full bg-accent/6 blur-[160px]" />
+        <div className="absolute top-1/3 right-1/4 size-[26rem] rounded-full bg-aurora/4 blur-[170px]" />
       </div>
 
       <Sidebar />
