@@ -1,8 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { PageTransition } from "@/components/ui/page-transition";
-import { GovChatAssistant } from "@/components/ui/govchat-assistant";
-import { KeyboardShortcuts } from "@/components/ui/keyboard-shortcuts";
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ToastProvider } from "@/components/ui/toast-drawer-system";
