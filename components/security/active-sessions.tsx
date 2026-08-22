@@ -3,10 +3,16 @@ import { LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { sessions } from '@/lib/sessions-data'
 import { SessionTable } from '@/components/security/session-table'
+import { MotionSection } from '@/components/motion/motion-section'
+import { sectionDelay } from '@/lib/motion'
 
 export function ActiveSessions() {
   return (
-    <section aria-labelledby="active-sessions-heading" className="flex flex-col gap-4">
+    <MotionSection
+      labelledBy="active-sessions-heading"
+      delay={sectionDelay.activeSessions}
+      className="flex flex-col gap-4"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-xl">
           <h2
@@ -26,6 +32,6 @@ export function ActiveSessions() {
       </div>
 
       <SessionTable sessions={sessions} />
-    </section>
+    </MotionSection>
   )
 }

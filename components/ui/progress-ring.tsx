@@ -1,10 +1,24 @@
+'use client'
+
+import { motion, useReducedMotion } from 'motion/react'
+
+import { EASE_IN_OUT, enter } from '@/lib/motion'
+
 interface ProgressRingProps {
   value: number
   label: string
   size?: number
+  /** Seconds to wait before the ring starts drawing. */
+  delay?: number
 }
 
-export function ProgressRing({ value, label, size = 40 }: ProgressRingProps) {
+export function ProgressRing({
+  value,
+  label,
+  size = 40,
+  delay = enter.ring.delay,
+}: ProgressRingProps) {
+  const prefersReducedMotion = useReducedMotion()
   const stroke = 4
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -28,7 +42,7 @@ export function ProgressRing({ value, label, size = 40 }: ProgressRingProps) {
         strokeWidth={stroke}
         className="stroke-white/15"
       />
-      <circle
+      <motion.circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
@@ -36,7 +50,14 @@ export function ProgressRing({ value, label, size = 40 }: ProgressRingProps) {
         strokeWidth={stroke}
         strokeLinecap="butt"
         strokeDasharray={circumference}
-        strokeDashoffset={offset}
+        /* Draws from an empty ring up to `value`. */
+        initial={prefersReducedMotion ? false : { strokeDashoffset: circumference }}
+        animate={{ strokeDashoffset: offset }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: enter.ring.duration, ease: EASE_IN_OUT, delay }
+        }
         className="stroke-primary"
       />
     </svg>

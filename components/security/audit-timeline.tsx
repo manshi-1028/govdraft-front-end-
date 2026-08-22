@@ -9,7 +9,12 @@ export function AuditTimeline({ events }: AuditTimelineProps) {
   return (
     <ol className="flex flex-col">
       {events.map((event, index) => (
-        <AuditEvent key={event.id} event={event} isLast={index === events.length - 1} />
+        <AuditEvent
+          key={event.id}
+          event={event}
+          index={index}
+          isLast={index === events.length - 1}
+        />
       ))}
     </ol>
   )

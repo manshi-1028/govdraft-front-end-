@@ -1,10 +1,16 @@
 import { Button } from '@/components/ui/button'
 import { auditEvents } from '@/lib/audit-data'
 import { AuditTimeline } from '@/components/security/audit-timeline'
+import { MotionSection } from '@/components/motion/motion-section'
+import { sectionDelay } from '@/lib/motion'
 
 export function AuditActivity() {
   return (
-    <section aria-labelledby="audit-activity-heading" className="flex flex-col gap-4">
+    <MotionSection
+      labelledBy="audit-activity-heading"
+      delay={sectionDelay.auditActivity}
+      className="flex flex-col gap-4"
+    >
       <div className="max-w-xl">
         <h2
           id="audit-activity-heading"
@@ -26,6 +32,6 @@ export function AuditActivity() {
           </Button>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

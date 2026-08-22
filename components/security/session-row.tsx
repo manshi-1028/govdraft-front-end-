@@ -1,17 +1,34 @@
 'use client'
 
 import { X } from 'lucide-react'
+import { motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { truncateId, type Session } from '@/lib/sessions-data'
 import { DeviceInfo } from '@/components/security/device-info'
 import { SessionStatus } from '@/components/security/session-status'
+import { EASE_OUT, enter, staggerDelay } from '@/lib/motion'
 
 interface SessionRowProps {
   session: Session
+  /** Position in the list, used to stagger the entrance. */
+  index?: number
   /** Reserved for later: revoking a session. No-op for now. */
   onRevoke?: (id: string) => void
+}
+
+/** Shared entrance for a session row/card at position `index`. */
+function rowEntrance(index: number) {
+  return {
+    initial: { opacity: 0, x: enter.row.x },
+    animate: { opacity: 1, x: 0 },
+    transition: {
+      duration: enter.row.duration,
+      ease: EASE_OUT,
+      delay: staggerDelay(index, enter.row),
+    },
+  }
 }
 
 function ThisDeviceBadge() {
@@ -23,9 +40,10 @@ function ThisDeviceBadge() {
 }
 
 /** Desktop table row. */
-export function SessionRow({ session, onRevoke }: SessionRowProps) {
+export function SessionRow({ session, index = 0, onRevoke }: SessionRowProps) {
   return (
-    <tr
+    <motion.tr
+      {...rowEntrance(index)}
       className={cn(
         'group/row border-b border-white/[0.06] transition-colors last:border-b-0 hover:bg-white/[0.02]',
         session.isCurrent && 'bg-primary/[0.04]',
@@ -69,14 +87,15 @@ export function SessionRow({ session, onRevoke }: SessionRowProps) {
           </Button>
         )}
       </td>
-    </tr>
+    </motion.tr>
   )
 }
 
 /** Compact card used on small screens where a table would overflow. */
-export function SessionCard({ session, onRevoke }: SessionRowProps) {
+export function SessionCard({ session, index = 0, onRevoke }: SessionRowProps) {
   return (
-    <div
+    <motion.div
+      {...rowEntrance(index)}
       className={cn(
         'relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-4',
         session.isCurrent && 'border-primary/20 bg-primary/[0.05]',
@@ -123,6 +142,6 @@ export function SessionCard({ session, onRevoke }: SessionRowProps) {
           </Button>
         </div>
       ) : null}
-    </div>
+    </motion.div>
   )
 }

@@ -1,9 +1,15 @@
 import { securityConfigItems } from '@/lib/security-config-data'
 import { ConfigRow } from '@/components/security/config-row'
+import { MotionSection } from '@/components/motion/motion-section'
+import { sectionDelay } from '@/lib/motion'
 
 export function SecurityConfiguration() {
   return (
-    <section aria-labelledby="security-configuration-heading" className="flex flex-col gap-4">
+    <MotionSection
+      labelledBy="security-configuration-heading"
+      delay={sectionDelay.securityConfiguration}
+      className="flex flex-col gap-4"
+    >
       <div className="max-w-xl">
         <h2
           id="security-configuration-heading"
@@ -21,6 +27,6 @@ export function SecurityConfiguration() {
           <ConfigRow key={item.id} item={item} />
         ))}
       </div>
-    </section>
+    </MotionSection>
   )
 }

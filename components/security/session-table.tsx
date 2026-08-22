@@ -36,8 +36,13 @@ export function SessionTable({ sessions, onRevoke }: SessionTableProps) {
             </tr>
           </thead>
           <tbody>
-            {sessions.map((session) => (
-              <SessionRow key={session.id} session={session} onRevoke={onRevoke} />
+            {sessions.map((session, index) => (
+              <SessionRow
+                key={session.id}
+                session={session}
+                index={index}
+                onRevoke={onRevoke}
+              />
             ))}
           </tbody>
         </table>
@@ -45,8 +50,8 @@ export function SessionTable({ sessions, onRevoke }: SessionTableProps) {
 
       {/* Mobile: compact cards */}
       <div className="flex flex-col gap-3 p-4 md:hidden">
-        {sessions.map((session) => (
-          <SessionCard key={session.id} session={session} onRevoke={onRevoke} />
+        {sessions.map((session, index) => (
+          <SessionCard key={session.id} session={session} index={index} onRevoke={onRevoke} />
         ))}
       </div>
     </div>

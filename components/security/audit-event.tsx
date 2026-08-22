@@ -1,10 +1,17 @@
+'use client'
+
+import { motion } from 'motion/react'
+
 import { type AuditEvent as AuditEventType, dotColorClass } from '@/lib/audit-data'
 import { cn } from '@/lib/utils'
+import { EASE_OUT, enter, staggerDelay } from '@/lib/motion'
 
 interface AuditEventProps {
   event: AuditEventType
   /** Whether this is the last event (hides the connecting line). */
   isLast?: boolean
+  /** Position in the timeline, used to stagger the entrance. */
+  index?: number
 }
 
 /**
@@ -24,9 +31,18 @@ function withMono(text: string, mono?: string) {
   )
 }
 
-export function AuditEvent({ event, isLast }: AuditEventProps) {
+export function AuditEvent({ event, isLast, index = 0 }: AuditEventProps) {
   return (
-    <li className="relative flex gap-4">
+    <motion.li
+      className="relative flex gap-4"
+      initial={{ opacity: 0, x: enter.event.x }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{
+        duration: enter.event.duration,
+        ease: EASE_OUT,
+        delay: staggerDelay(index, enter.event),
+      }}
+    >
       {/* Dot + connecting line */}
       <div className="flex flex-col items-center pt-1">
         <span
@@ -55,6 +71,6 @@ export function AuditEvent({ event, isLast }: AuditEventProps) {
           {event.timestamp}
         </span>
       </div>
-    </li>
+    </motion.li>
   )
 }
