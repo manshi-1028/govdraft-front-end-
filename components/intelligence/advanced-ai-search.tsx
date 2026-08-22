@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Search, Sparkles, Clock, X, Filter, Bookmark, TrendingUp, FileText, User, Calendar } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 

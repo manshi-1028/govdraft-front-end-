@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { GitBranch, CheckCircle2, Clock, XCircle, User, Calendar, MessageSquare, ArrowRight } from "lucide-react";
 
 interface WorkflowStage {

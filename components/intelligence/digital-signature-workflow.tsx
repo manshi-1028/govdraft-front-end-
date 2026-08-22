@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { PenTool, ShieldCheck, Clock, CheckCircle2, XCircle, FileSignature, Fingerprint, BadgeCheck, AlertCircle, User, Calendar } from "lucide-react";
 import { useState } from "react";
 
