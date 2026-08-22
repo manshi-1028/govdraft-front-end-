@@ -4,6 +4,9 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ToastProvider } from "@/components/ui/toast-drawer-system";
 import { AuroraBackground } from "@/components/aurora-background"
+import { PageTransition } from "@/components/ui/page-transition";
+import { GovChatAssistant } from "@/components/ui/govchat-assistant";
+import { KeyboardShortcuts } from "@/components/ui/keyboard-shortcuts";
 import Link from 'next/link'
 import { 
   LayoutDashboard, 
@@ -13,7 +16,6 @@ import {
   ClipboardList, 
   Settings, 
   Brain,
-  Search
 } from 'lucide-react'
 
 const inter = Inter({
@@ -106,10 +108,14 @@ export default function RootLayout({
         {/* Main Content */}
         <main className="flex-1 relative z-10 overflow-y-auto">
           <ToastProvider>
-            {children}
+            <PageTransition>{children}</PageTransition>
             {process.env.NODE_ENV === 'production' && <Analytics />}
           </ToastProvider>
         </main>
+
+        {/* Global UI Layer — floats over everything */}
+        <GovChatAssistant />
+        <KeyboardShortcuts />
       </body>
     </html>
   )
