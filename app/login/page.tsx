@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "motion/react";
 import { Shield, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -11,6 +12,13 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoggedIn) return;
+    const timer = setTimeout(() => router.push("/dashboard"), 1200);
+    return () => clearTimeout(timer);
+  }, [isLoggedIn, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,8 +119,8 @@ export default function LoginPage() {
               <Shield className="w-8 h-8 text-emerald-400" />
             </motion.div>
             <h2 className="text-2xl font-semibold text-white mb-2">Authentication Successful</h2>
-            <p className="text-white/50 mb-6">Redirecting to your security dashboard...</p>
-            <Link href="/security" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors">
+            <p className="text-white/50 mb-6">Redirecting to your dashboard...</p>
+            <Link href="/dashboard" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors">
               Go to Dashboard <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>

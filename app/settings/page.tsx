@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { User, Mail, Shield, Bell, Key, Globe, Monitor, Smartphone, Fingerprint, Save, AlertTriangle, CheckCircle } from "lucide-react";
+import { motion } from "motion/react";
+import { User, Shield, Bell, Key, Globe, Monitor, Smartphone, Fingerprint, Save, AlertTriangle, CheckCircle } from "lucide-react";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<"profile" | "security" | "notifications" | "devices">("profile");
@@ -14,15 +16,15 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
-        <p className="text-white/50">Manage your account, security preferences, and workspace configuration.</p>
-      </div>
+    <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Settings' }]}>
+      <PageHeader
+        title="Settings"
+        subtitle="Manage your account, security preferences, and workspace configuration."
+      />
 
-      <div className="flex gap-8">
+      <div className="flex flex-col gap-6 mt-6 lg:flex-row lg:gap-8">
         {/* Sidebar Tabs */}
-        <div className="w-64 shrink-0">
+        <div className="w-full shrink-0 lg:w-64">
           <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-2">
             {[
               { id: "profile" as const, label: "Profile", icon: User },
@@ -160,7 +162,7 @@ export default function SettingsPage() {
           </motion.div>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }
 

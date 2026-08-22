@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { FileEdit, Clock, Send, CheckCircle, XCircle, MoreHorizontal, Filter, Plus, MessageSquare, AlertCircle } from "lucide-react";
+import { motion } from "motion/react";
+import { FileEdit, Clock, Send, CheckCircle, MoreHorizontal, Plus, MessageSquare, AlertCircle } from "lucide-react";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 
 interface Draft {
   id: string;
@@ -37,14 +39,14 @@ export default function DraftsPage() {
   const filtered = filter === "all" ? mockDrafts : mockDrafts.filter((d) => d.status === filter);
 
   return (
-    <div className="min-h-screen">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Drafts</h1>
-        <p className="text-white/50">Track document drafts, reviews, and approval workflows.</p>
-      </div>
+    <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Drafts' }]}>
+      <PageHeader
+        title="Drafts"
+        subtitle="Track document drafts, reviews, and approval workflows."
+      />
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 mb-8">
         {[
           { label: "Total Drafts", value: "12", color: "cyan" },
           { label: "In Review", value: "4", color: "amber" },
@@ -60,8 +62,8 @@ export default function DraftsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-2">
           {["all", "drafting", "in_review", "changes_requested", "approved"].map((f) => (
             <button key={f} onClick={() => setFilter(f)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
@@ -69,7 +71,7 @@ export default function DraftsPage() {
                   ? "bg-white/[0.1] text-white border border-white/[0.15]"
                   : "text-white/50 hover:text-white/80 hover:bg-white/[0.05] border border-transparent"
               }`}>
-              {f === "all" ? "All" : f.replace("_", " ").replace(/\w/g, (l) => l.toUpperCase())}
+              {f === "all" ? "All" : f.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </button>
           ))}
         </div>
@@ -125,6 +127,6 @@ export default function DraftsPage() {
       {filtered.length === 0 && (
         <div className="py-16 text-center text-white/30 text-sm">No drafts match the selected filter.</div>
       )}
-    </div>
+    </AppShell>
   );
 }
