@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { TrendingUp, TrendingDown, AlertTriangle, Clock, Zap, BarChart3, Target, Users, FileText } from "lucide-react";
 
 interface Prediction {

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ShieldAlert, AlertTriangle, Info, Radio, ExternalLink, Clock, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 

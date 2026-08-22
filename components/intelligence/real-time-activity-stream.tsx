@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Activity, FileText, UserPlus, Lock, Edit3, Share2, Download, Eye, CheckCircle2, Clock } from "lucide-react";
 import { useState, useEffect } from "react";
 

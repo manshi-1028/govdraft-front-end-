@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Languages, CheckCircle2, AlertCircle, ArrowRightLeft, Type, Clock, Star, FileText } from "lucide-react";
 import { useState } from "react";
 

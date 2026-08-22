@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ShieldAlert, ShieldCheck, AlertTriangle, FileCheck, Lock, Eye, Server, TrendingUp, TrendingDown } from "lucide-react";
 
 interface ComplianceCategory {

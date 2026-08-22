@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Shield, Lock, Eye, Users, Globe, Crown, ChevronRight, FileText, AlertTriangle } from "lucide-react";
 import { useState } from "react";
 
