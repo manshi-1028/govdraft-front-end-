@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import { AuroraBackground } from "@/components/aurora-background"
 
 const inter = Inter({
   subsets: ['latin'],
