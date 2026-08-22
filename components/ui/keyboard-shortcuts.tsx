@@ -15,7 +15,7 @@ import {
   ArrowUp,
   ArrowDown,
   CornerDownLeft,
-  Escape,
+  XCircle,
 } from "lucide-react";
 
 interface Shortcut {
@@ -33,7 +33,7 @@ const shortcuts: Shortcut[] = [
   { keys: ["G", "D"], label: "Go to Dashboard", icon: <ArrowUp className="w-3.5 h-3.5" />, scope: "Global" },
   { keys: ["G", "I"], label: "Go to Intelligence", icon: <Shield className="w-3.5 h-3.5" />, scope: "Global" },
   { keys: ["G", "S"], label: "Go to Security", icon: <Shield className="w-3.5 h-3.5" />, scope: "Global" },
-  { keys: ["Esc"], label: "Close panel / Cancel", icon: <Escape className="w-3.5 h-3.5" />, scope: "Global" },
+  { keys: ["Esc"], label: "Close panel / Cancel",   icon: <XCircle className="w-3.5 h-3.5" />, scope: "Global" },
   { keys: ["↑", "↓"], label: "Navigate items", icon: <ArrowUp className="w-3.5 h-3.5" />, scope: "Intelligence" },
   { keys: ["Enter"], label: "Select / Open", icon: <CornerDownLeft className="w-3.5 h-3.5" />, scope: "Intelligence" },
   { keys: ["Cmd", "E"], label: "Export PDF", icon: <FileText className="w-3.5 h-3.5" />, scope: "Documents" },
