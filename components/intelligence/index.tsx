@@ -18,3 +18,4 @@ export { DocumentVersionTree } from "./document-version-tree";
 export { StakeholderRACIMatrix } from "./stakeholder-raci-matrix";
 export { RegulatoryImpactAnalyzer } from "./regulatory-impact-analyzer";
 export { EmergencyBroadcastSystem } from "./emergency-broadcast-system";
+export { DocumentExportWatermark } from "./document-export-watermark";
