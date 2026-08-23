@@ -22,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'E-sutradhar — Security',
-  description: 'E-sutradhar is a secure workspace for managing authentication, active sessions, security controls, and audit activity across government document workflows.',
+  title: 'E-Sutraधार — Security',
+  description: 'E-Sutraधार is a secure workspace for managing authentication, active sessions, security controls, and audit activity across government document workflows.',
   generator: 'v0.app',
   icons: {
     icon: [

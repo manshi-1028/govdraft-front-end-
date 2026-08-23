@@ -46,7 +46,7 @@ export default function LoginPage() {
       localStorage.setItem("govdraft_user", JSON.stringify(data.user));
 
       setIsLoading(false);
-      toast("Authentication successful. Welcome to E-sutradhar.", "success");
+      toast("Authentication successful. Welcome to E-Sutraधार.", "success");
       setIsLoggedIn(true);
     } catch (err) {
       setIsLoading(false);
@@ -78,7 +78,7 @@ export default function LoginPage() {
                 <Shield className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-white tracking-tight">E-sutradhar</h1>
+                <h1 className="text-xl font-bold text-white tracking-tight">E-Sutraधार</h1>
                 <p className="text-[10px] text-white/40 uppercase tracking-[0.2em]">सुरक्षित कार्यस्थल · Digital Document Coordinator</p>
               </div>
             </motion.div>
