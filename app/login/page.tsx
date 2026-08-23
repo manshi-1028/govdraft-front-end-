@@ -46,7 +46,7 @@ export default function LoginPage() {
       localStorage.setItem("govdraft_user", JSON.stringify(data.user));
 
       setIsLoading(false);
-      toast("Authentication successful. Welcome to GovDraft.", "success");
+      toast("Authentication successful. Welcome to E-sutradhar.", "success");
       setIsLoggedIn(true);
     } catch (err) {
       setIsLoading(false);
@@ -78,8 +78,8 @@ export default function LoginPage() {
                 <Shield className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-white tracking-tight">GovDraft</h1>
-                <p className="text-[10px] text-white/40 uppercase tracking-[0.2em]">Secure Workspace</p>
+                <h1 className="text-xl font-bold text-white tracking-tight">E-sutradhar</h1>
+                <p className="text-[10px] text-white/40 uppercase tracking-[0.2em]">सुरक्षित कार्यस्थल · Digital Document Coordinator</p>
               </div>
             </motion.div>
 
@@ -133,7 +133,7 @@ export default function LoginPage() {
 
               <div className="mt-6 pt-6 border-t border-white/[0.06] flex items-center justify-center gap-2">
                 <Shield className="w-3 h-3 text-emerald-400/60" />
-                <span className="text-[10px] text-white/30 uppercase tracking-wider">FedRAMP Moderate Compliant</span>
+                <span className="text-[10px] text-white/30 uppercase tracking-wider">Government of India · Digital India</span>
               </div>
             </motion.div>
           </motion.div>
