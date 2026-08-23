@@ -7,6 +7,7 @@ import { AuroraBackground } from "@/components/aurora-background"
 import { PageTransition } from "@/components/ui/page-transition";
 import { GovChatAssistant } from "@/components/ui/govchat-assistant";
 import { KeyboardShortcuts } from "@/components/ui/keyboard-shortcuts";
+import { CommandPalette } from "@/components/ui/command-palette"
 
 const inter = Inter({
   subsets: ['latin'],
@@ -54,6 +55,7 @@ export default function RootLayout({
 
         {/* Global floating UI */}
         <GovChatAssistant />
+        <CommandPalette />
         <KeyboardShortcuts />
       </body>
     </html>
