@@ -31,7 +31,7 @@ export function DocumentExportWatermark() {
   const [exporting, setExporting] = useState(false);
   const [done, setDone] = useState(false);
   const [config, setConfig] = useState<WatermarkConfig>({
-    text: "GOVERNMENT OF INDIA · CONFIDENTIAL",
+    text: "भारत सरकार · GOVERNMENT OF INDIA · CONFIDENTIAL",
     opacity: 12,
     diagonal: true,
     classification: true,

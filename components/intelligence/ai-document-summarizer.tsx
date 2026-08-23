@@ -137,7 +137,7 @@ export function AIDocumentSummarizer() {
       <div className="flex items-center gap-2 p-3 bg-cyan-500/5 border border-cyan-500/15 rounded-xl">
         <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
         <p className="text-xs text-cyan-400/70">
-          AI confidence score: <span className="font-mono font-bold">94.8%</span> — Summary generated using GovDraft NLP engine. Always verify critical details.
+          AI confidence score: <span className="font-mono font-bold">94.8%</span> — Summary generated using E-Sutraधार NLP engine. Always verify critical details.
         </p>
       </div>
     </div>

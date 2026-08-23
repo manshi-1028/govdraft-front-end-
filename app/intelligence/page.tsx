@@ -39,7 +39,7 @@ export default function IntelligencePage() {
             <Brain className="w-6 h-6 text-violet-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Intelligence Center</h1>
+            <h1 className="text-2xl font-bold">Sutraधार Intelligence Center</h1>
             <p className="text-sm text-muted-foreground">21 AI-powered components</p>
           </div>
         </div>

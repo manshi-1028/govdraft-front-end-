@@ -284,7 +284,7 @@ export function NotificationCenter() {
               <button className="flex items-center gap-1.5 text-[10px] text-white/30 hover:text-white/50 transition-colors font-mono">
                 <Settings className="w-3 h-3" /> Preferences
               </button>
-              <span className="text-[9px] text-white/15 font-mono">GovDraft SIH v2.4</span>
+              <span className="text-[9px] text-white/15 font-mono">E-Sutraधार SIH v2.4</span>
             </div>
           </motion.div>
         )}

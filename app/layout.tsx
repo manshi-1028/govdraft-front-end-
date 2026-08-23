@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-import { ToastProvider } from "@/components/ui/toast-drawer-system";
 import { AuroraBackground } from "@/components/aurora-background"
 import { PageTransition } from "@/components/ui/page-transition";
 import { GovChatAssistant } from "@/components/ui/govchat-assistant";
@@ -23,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'GovDraft — Security',
-  description: 'GovDraft is a secure workspace for managing authentication, active sessions, security controls, and audit activity across government document workflows.',
+  title: 'E-Sutraधार — Security',
+  description: 'E-Sutraधार is a secure workspace for managing authentication, active sessions, security controls, and audit activity across government document workflows.',
   generator: 'v0.app',
   icons: {
     icon: [

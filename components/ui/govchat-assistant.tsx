@@ -37,7 +37,7 @@ export function GovChatAssistant() {
     {
       id: "welcome",
       role: "assistant",
-      content: "Namaste! I am GovChat, your secure AI assistant. How may I help with your classified documents today?",
+      content: "Namaste! I am Sutraधार Assistant, your secure AI assistant. How may I help with your classified documents today?",
       timestamp: "Just now",
     },
   ]);
@@ -134,7 +134,7 @@ export function GovChatAssistant() {
                   <Bot className="w-4 h-4 text-cyan-400" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-white">GovChat Assistant</h4>
+                  <h4 className="text-sm font-semibold text-white">Sutraधार Assistant</h4>
                   <div className="flex items-center gap-1.5">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -246,7 +246,7 @@ export function GovChatAssistant() {
                 </button>
               </div>
               <p className="text-[9px] text-white/20 text-center mt-1.5 font-mono">
-                GovChat processes data locally · No external LLM calls
+                Sutraधार processes data locally · No external LLM calls
               </p>
             </div>
           </motion.div>
