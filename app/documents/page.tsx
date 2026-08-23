@@ -6,6 +6,7 @@ import { FileText, FileSpreadsheet, FileImage, Search, Plus, MoreHorizontal, Clo
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton"
+import { UploadModal } from "@/components/documents/upload-modal";
 
 interface Document {
   id: string;
@@ -58,6 +59,7 @@ export default function DocumentsPage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [uploadOpen, setUploadOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("govdraft_token");
@@ -162,7 +164,7 @@ export default function DocumentsPage() {
             <option value="approved" className="bg-[#0a0f1c]">Approved</option>
             <option value="rejected" className="bg-[#0a0f1c]">Rejected</option>
           </select>
-          <button className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-medium rounded-xl transition-all">
+          <button onClick={() => setUploadOpen(true)} className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-medium rounded-xl transition-all">
             <Plus className="w-4 h-4" /> Upload
           </button>
         </div>
@@ -226,6 +228,8 @@ export default function DocumentsPage() {
           <div className="py-16 text-center text-white/30 text-sm">No documents found matching your criteria.</div>
         )}
       </div>
+
+      <UploadModal open={uploadOpen} onClose={() => setUploadOpen(false)} />
     </AppShell>
   );
 }
