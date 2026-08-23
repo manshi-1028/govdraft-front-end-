@@ -8,6 +8,7 @@ import { PageTransition } from "@/components/ui/page-transition";
 import { GovChatAssistant } from "@/components/ui/govchat-assistant";
 import { KeyboardShortcuts } from "@/components/ui/keyboard-shortcuts";
 import { CommandPalette } from "@/components/ui/command-palette"
+import { ToastProvider } from "@/components/ui/toast-provider"
 
 const inter = Inter({
   subsets: ['latin'],
