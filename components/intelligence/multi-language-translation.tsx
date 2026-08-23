@@ -85,7 +85,7 @@ export function MultiLanguageTranslation() {
           <Languages className="w-5 h-5 text-cyan-400" />
           <h3 className="text-lg font-semibold text-white">Multi-Language Translation</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Bhashini API + GovDraft NLP</span>
+        <span className="text-xs text-white/40 font-mono">Bhashini API + E-Sutraधार NLP</span>
       </div>
 
       <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-4">

@@ -49,7 +49,7 @@ export function PredictiveDocumentAnalytics() {
           <Zap className="w-5 h-5 text-amber-400" />
           <h3 className="text-lg font-semibold text-white">Predictive Analytics</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Model: GovDraft-Prophet v1.2</span>
+        <span className="text-xs text-white/40 font-mono">Model: E-Sutraधार-Prophet v1.2</span>
       </div>
 
       <div className="grid grid-cols-2 gap-3">

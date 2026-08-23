@@ -154,7 +154,7 @@ export function KeyboardShortcuts() {
             {/* Footer */}
             <div className="px-5 py-3 border-t border-white/[0.06] bg-white/[0.01]">
               <p className="text-[10px] text-white/20 text-center font-mono">
-                GovDraft SIH · Secure Keyboard Navigation
+                E-Sutraधार SIH · Secure Keyboard Navigation
               </p>
             </div>
           </motion.div>

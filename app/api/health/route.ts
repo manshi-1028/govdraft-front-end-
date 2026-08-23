@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 export async function GET() {
   return NextResponse.json({
     status: 'ok',
-    service: 'GovDraft Secure API',
+    service: 'E-Sutraधार Secure API',
     version: '2.4.0',
     database: 'postgresql-15-secure',
     blockchain: 'hyperledger-fabric-active',
