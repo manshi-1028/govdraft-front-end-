@@ -23,10 +23,32 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
+
     setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    setIsLoggedIn(true);
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Login failed");
+      }
+
+      // Store session
+      localStorage.setItem("govdraft_token", data.token);
+      localStorage.setItem("govdraft_user", JSON.stringify(data.user));
+
+      setIsLoading(false);
+      setIsLoggedIn(true);
+    } catch (err) {
+      setIsLoading(false);
+      alert("Authentication failed. Check credentials.");
+    }
   };
 
   return (
@@ -71,7 +93,7 @@ export default function LoginPage() {
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                     <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                      placeholder="sarah.chen@govdraft.io"
+                      placeholder="priya.sharma@meity.gov.in"
                       className="w-full bg-white/[0.05] border border-white/[0.1] rounded-xl py-3 pl-10 pr-4 text-white placeholder:text-white/20 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all duration-200 text-sm" required />
                   </div>
                 </div>
