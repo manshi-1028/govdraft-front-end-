@@ -10,6 +10,7 @@ import {
 import { AppShell } from '@/components/layout/app-shell'
 import { PageHeader } from '@/components/layout/page-header'
 import { SecurityOverview } from '@/components/security/security-overview'
+import { WeeklyActivityChart } from '@/components/dashboard/weekly-activity-chart'
 import { currentUser } from '@/lib/mock-data'
 
 const recentDocuments = [
@@ -27,18 +28,16 @@ const securityChecklist = [
 ]
 
 const activity = [
-  { day: 'Mon', value: 42 },
-  { day: 'Tue', value: 68 },
-  { day: 'Wed', value: 55 },
-  { day: 'Thu', value: 81 },
-  { day: 'Fri', value: 73 },
-  { day: 'Sat', value: 24 },
-  { day: 'Sun', value: 38 },
+  { day: 'Mon', value: 12 },
+  { day: 'Tue', value: 19 },
+  { day: 'Wed', value: 15 },
+  { day: 'Thu', value: 25 },
+  { day: 'Fri', value: 18 },
+  { day: 'Sat', value: 8 },
+  { day: 'Sun', value: 5 },
 ]
 
 export default function DashboardPage() {
-  const maxActivity = Math.max(...activity.map((a) => a.value))
-
   return (
     <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Dashboard' }]}>
       <div className="flex flex-col gap-6">
@@ -164,22 +163,7 @@ export default function DashboardPage() {
               </span>
             </div>
 
-            <div className="flex h-44 items-end gap-3">
-              {activity.map((point) => (
-                <div key={point.day} className="flex flex-1 flex-col items-center gap-2">
-                  <div className="flex w-full flex-1 items-end">
-                    <div
-                      className="gradient-brand w-full rounded-t-md"
-                      style={{ height: `${(point.value / maxActivity) * 100}%` }}
-                      title={`${point.value} events`}
-                    />
-                  </div>
-                  <span className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
-                    {point.day}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <WeeklyActivityChart data={activity} />
           </div>
         </section>
       </div>
