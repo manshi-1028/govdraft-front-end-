@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Shield, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useToast } from "@/components/ui/toast-provider"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -13,6 +14,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!isLoggedIn) return;
@@ -44,10 +46,11 @@ export default function LoginPage() {
       localStorage.setItem("govdraft_user", JSON.stringify(data.user));
 
       setIsLoading(false);
+      toast("Authentication successful. Welcome to GovDraft.", "success");
       setIsLoggedIn(true);
     } catch (err) {
       setIsLoading(false);
-      alert("Authentication failed. Check credentials.");
+      toast("Authentication failed. Check credentials.", "error");
     }
   };
 
