@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { FileText, FileSpreadsheet, FileImage, Search, Plus, MoreHorizontal, Clock, User, Download } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
@@ -8,24 +8,18 @@ import { PageHeader } from "@/components/layout/page-header";
 
 interface Document {
   id: string;
+  title: string;
   name: string;
   type: "pdf" | "docx" | "xlsx" | "jpg";
   status: "draft" | "under_review" | "approved" | "rejected";
   author: string;
+  authorId: string;
   updatedAt: string;
   size: string;
+  classification: string;
+  department: string;
+  wordCount: number;
 }
-
-const mockDocuments: Document[] = [
-  { id: "1", name: "classified-budget-2026.pdf", type: "pdf", status: "under_review", author: "Sarah Chen", updatedAt: "2 hours ago", size: "2.4 MB" },
-  { id: "2", name: "infrastructure-proposal-v3.docx", type: "docx", status: "draft", author: "You", updatedAt: "5 hours ago", size: "1.8 MB" },
-  { id: "3", name: "security-audit-q3.pdf", type: "pdf", status: "approved", author: "Amara Whitfield", updatedAt: "Yesterday", size: "4.2 MB" },
-  { id: "4", name: "personnel-roster-aug.xlsx", type: "xlsx", status: "approved", author: "Marcus Johnson", updatedAt: "2 days ago", size: "856 KB" },
-  { id: "5", name: "facility-blueprint-level3.jpg", type: "jpg", status: "under_review", author: "Sarah Chen", updatedAt: "3 days ago", size: "12.1 MB" },
-  { id: "6", name: "policy-update-draft.docx", type: "docx", status: "rejected", author: "You", updatedAt: "4 days ago", size: "980 KB" },
-  { id: "7", name: "procurement-request-aug.pdf", type: "pdf", status: "under_review", author: "Sarah Chen", updatedAt: "5 days ago", size: "3.1 MB" },
-  { id: "8", name: "training-schedule-q4.xlsx", type: "xlsx", status: "draft", author: "Amara Whitfield", updatedAt: "1 week ago", size: "1.2 MB" },
-];
 
 const statusConfig = {
   draft: { label: "Draft", color: "text-slate-400", bg: "bg-slate-500/10", border: "border-slate-500/20" },
@@ -41,15 +35,77 @@ const fileIcons = {
   jpg: <FileImage className="w-5 h-5 text-violet-400" />,
 };
 
+// Derive file type from title extension
+function getFileType(name: string): "pdf" | "docx" | "xlsx" | "jpg" {
+  const ext = name.split('.').pop()?.toLowerCase();
+  if (ext === 'pdf') return 'pdf';
+  if (ext === 'docx') return 'docx';
+  if (ext === 'xlsx') return 'xlsx';
+  if (ext === 'jpg' || ext === 'jpeg' || ext === 'png') return 'jpg';
+  return 'pdf';
+}
+
+// Format file size roughly
+function formatSize(wordCount: number): string {
+  if (wordCount > 3000) return `${(wordCount / 1000).toFixed(1)} MB`;
+  if (wordCount > 1000) return `${(wordCount / 500).toFixed(1)} MB`;
+  return `${Math.max(200, wordCount)} KB`;
+}
+
 export default function DocumentsPage() {
+  const [documents, setDocuments] = useState<Document[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
 
-  const filtered = mockDocuments.filter((doc) => {
-    const matchesSearch = doc.name.toLowerCase().includes(searchQuery.toLowerCase()) || doc.author.toLowerCase().includes(searchQuery.toLowerCase());
+  useEffect(() => {
+    const token = localStorage.getItem("govdraft_token");
+    fetch("/api/documents", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        // Map API response to our UI shape
+        const mapped = (data.documents || []).map((doc: any) => ({
+          ...doc,
+          name: doc.title,
+          type: getFileType(doc.title),
+          author: doc.department, // Using department as author for demo
+          size: formatSize(doc.wordCount || 2000),
+          status: doc.status.toLowerCase().replace(" ", "_") as any,
+        }));
+        setDocuments(mapped);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const filtered = documents.filter((doc) => {
+    const matchesSearch =
+      doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      doc.department.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesFilter = filterStatus === "all" || doc.status === filterStatus;
     return matchesSearch && matchesFilter;
   });
+
+  // Dynamic stats from real data
+  const totalDocs = documents.length;
+  const underReview = documents.filter((d) => d.status === "under_review" || d.status === "in_review").length;
+  const approved = documents.filter((d) => d.status === "approved" || d.status === "published").length;
+  const drafts = documents.filter((d) => d.status === "draft").length;
+
+  if (loading) {
+    return (
+      <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="flex items-center gap-3 text-white/40">
+            <div className="w-5 h-5 border-2 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin" />
+            <span className="text-sm font-mono">Loading secure documents...</span>
+          </div>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
@@ -61,10 +117,10 @@ export default function DocumentsPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 mb-8">
         {[
-          { label: "Total Documents", value: "142", icon: FileText, iconBg: "bg-cyan-500/10", iconColor: "text-cyan-400" },
-          { label: "Under Review", value: "12", icon: Clock, iconBg: "bg-amber-500/10", iconColor: "text-amber-400" },
-          { label: "Approved", value: "98", icon: FileText, iconBg: "bg-emerald-500/10", iconColor: "text-emerald-400" },
-          { label: "Drafts", value: "32", icon: FileText, iconBg: "bg-slate-500/10", iconColor: "text-slate-400" },
+          { label: "Total Documents", value: totalDocs.toString(), icon: FileText, iconBg: "bg-cyan-500/10", iconColor: "text-cyan-400" },
+          { label: "Under Review", value: underReview.toString(), icon: Clock, iconBg: "bg-amber-500/10", iconColor: "text-amber-400" },
+          { label: "Approved", value: approved.toString(), icon: FileText, iconBg: "bg-emerald-500/10", iconColor: "text-emerald-400" },
+          { label: "Drafts", value: drafts.toString(), icon: FileText, iconBg: "bg-slate-500/10", iconColor: "text-slate-400" },
         ].map((stat, i) => (
           <motion.div key={stat.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.35 }}
             className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
@@ -106,7 +162,7 @@ export default function DocumentsPage() {
         <table className="w-full">
           <thead>
             <tr className="border-b border-white/[0.06]">
-              {["Document", "Status", "Author", "Last Updated", "Size", ""].map((h) => (
+              {["Document", "Status", "Department", "Last Updated", "Size", ""].map((h) => (
                 <th key={h} className="text-left px-6 py-4 text-[11px] font-medium text-white/40 uppercase tracking-wider">{h}</th>
               ))}
             </tr>
@@ -127,17 +183,19 @@ export default function DocumentsPage() {
                   </div>
                 </td>
                 <td className="px-6 py-4">
-                  <span className={`inline-flex items-center px-2.5 py-1 text-[11px] font-medium rounded-full border ${statusConfig[doc.status].bg} ${statusConfig[doc.status].color} ${statusConfig[doc.status].border}`}>
-                    {statusConfig[doc.status].label}
+                  <span className={`inline-flex items-center px-2.5 py-1 text-[11px] font-medium rounded-full border ${statusConfig[doc.status as keyof typeof statusConfig]?.bg || "bg-white/5"} ${statusConfig[doc.status as keyof typeof statusConfig]?.color || "text-white/50"} ${statusConfig[doc.status as keyof typeof statusConfig]?.border || "border-white/10"}`}>
+                    {statusConfig[doc.status as keyof typeof statusConfig]?.label || doc.status}
                   </span>
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-white/30" />
-                    <span className="text-sm text-white/60">{doc.author}</span>
+                    <span className="text-sm text-white/60">{doc.department}</span>
                   </div>
                 </td>
-                <td className="px-6 py-4 text-sm text-white/50 font-mono">{doc.updatedAt}</td>
+                <td className="px-6 py-4 text-sm text-white/50 font-mono">
+                  {new Date(doc.updatedAt).toLocaleDateString('en-IN')}
+                </td>
                 <td className="px-6 py-4 text-sm text-white/50 font-mono">{doc.size}</td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
