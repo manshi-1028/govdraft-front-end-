@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { FileText, FileSpreadsheet, FileImage, Search, Plus, MoreHorizontal, Clock, User, Download } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
+import { Skeleton } from "@/components/ui/skeleton"
 
 interface Document {
   id: string;
@@ -95,17 +96,27 @@ export default function DocumentsPage() {
   const drafts = documents.filter((d) => d.status === "draft").length;
 
   if (loading) {
-    return (
-      <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="flex items-center gap-3 text-white/40">
-            <div className="w-5 h-5 border-2 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin" />
-            <span className="text-sm font-mono">Loading secure documents...</span>
+  return (
+    <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
+      <div className="mb-8">
+        <Skeleton className="h-8 w-48 mb-2" />
+        <Skeleton className="h-4 w-64" />
+      </div>
+      <div className="space-y-3">
+        {[1,2,3,4,5].map(i => (
+          <div key={i} className="flex items-center gap-4 p-4 rounded-xl border border-white/[0.06]">
+            <Skeleton className="w-10 h-10 rounded-lg" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-1/3" />
+              <Skeleton className="h-3 w-1/4" />
+            </div>
+            <Skeleton className="h-6 w-20 rounded-full" />
           </div>
-        </div>
-      </AppShell>
-    );
-  }
+        ))}
+      </div>
+    </AppShell>
+  )
+}
 
   return (
     <AppShell breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Documents' }]}>
