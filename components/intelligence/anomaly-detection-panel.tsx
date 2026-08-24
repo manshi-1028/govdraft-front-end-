@@ -73,16 +73,16 @@ const initialAnomalies: AnomalyEvent[] = [
 ];
 
 const severityConfig = {
-  critical: { color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20", icon: <ShieldAlert className="w-4 h-4" /> },
-  high: { color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20", icon: <AlertTriangle className="w-4 h-4" /> },
-  medium: { color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20", icon: <Activity className="w-4 h-4" /> },
-  low: { color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20", icon: <TrendingUp className="w-4 h-4" /> },
+  critical: { color: "text-destructive", bg: "bg-destructive/10", border: "border-destructive/20", icon: <ShieldAlert className="w-4 h-4" /> },
+  high: { color: "text-warning", bg: "bg-warning/10", border: "border-warning/20", icon: <AlertTriangle className="w-4 h-4" /> },
+  medium: { color: "text-accent", bg: "bg-accent/10", border: "border-accent/20", icon: <Activity className="w-4 h-4" /> },
+  low: { color: "text-success", bg: "bg-success/10", border: "border-success/20", icon: <TrendingUp className="w-4 h-4" /> },
 };
 
 const statusConfig = {
-  open: { label: "OPEN", color: "text-rose-400 bg-rose-500/10 border-rose-500/20" },
-  investigating: { label: "INVESTIGATING", color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
-  resolved: { label: "RESOLVED", color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
+  open: { label: "OPEN", color: "text-destructive bg-destructive/10 border-destructive/20" },
+  investigating: { label: "INVESTIGATING", color: "text-warning bg-warning/10 border-warning/20" },
+  resolved: { label: "RESOLVED", color: "text-success bg-success/10 border-success/20" },
 };
 
 export function AnomalyDetectionPanel() {
@@ -121,18 +121,18 @@ export function AnomalyDetectionPanel() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Brain className="w-5 h-5 text-violet-400" />
-          <h3 className="text-lg font-semibold text-white">Anomaly Detection</h3>
+          <Brain className="w-5 h-5 text-hover" />
+          <h3 className="text-lg font-semibold text-foreground">Anomaly Detection</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">ML Model: v2.4.1</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">ML Model: v2.4.1</span>
       </div>
 
       <div className="grid grid-cols-4 gap-2">
         {[
-          { label: "Critical", value: stats.critical, color: "text-rose-400", bg: "bg-rose-500/5", border: "border-rose-500/15" },
-          { label: "High", value: stats.high, color: "text-amber-400", bg: "bg-amber-500/5", border: "border-amber-500/15" },
-          { label: "Open", value: stats.total, color: "text-cyan-400", bg: "bg-cyan-500/5", border: "border-cyan-500/15" },
-          { label: "Resolved", value: stats.resolved, color: "text-emerald-400", bg: "bg-emerald-500/5", border: "border-emerald-500/15" },
+          { label: "Critical", value: stats.critical, color: "text-destructive", bg: "bg-destructive/5", border: "border-destructive/15" },
+          { label: "High", value: stats.high, color: "text-warning", bg: "bg-warning/5", border: "border-warning/15" },
+          { label: "Open", value: stats.total, color: "text-accent", bg: "bg-accent/5", border: "border-accent/15" },
+          { label: "Resolved", value: stats.resolved, color: "text-success", bg: "bg-success/5", border: "border-success/15" },
         ].map((s, i) => (
           <motion.div
             key={s.label}
@@ -142,7 +142,7 @@ export function AnomalyDetectionPanel() {
             className={`${s.bg} ${s.border} border rounded-xl p-3 text-center`}
           >
             <div className={`text-xl font-bold font-mono ${s.color}`}>{s.value}</div>
-            <div className="text-[10px] text-white/30 uppercase tracking-wider">{s.label}</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">{s.label}</div>
           </motion.div>
         ))}
       </div>
@@ -153,7 +153,7 @@ export function AnomalyDetectionPanel() {
             key={f}
             onClick={() => setFilter(f)}
             className={`text-[11px] px-3 py-1.5 rounded-lg capitalize transition-all ${
-              filter === f ? "bg-white/10 text-white border border-white/20" : "text-white/40 hover:text-white/60 border border-transparent"
+              filter === f ? "bg-foreground/[0.07] text-foreground border border-foreground/15" : "text-muted-foreground/80 hover:text-muted-foreground border border-transparent"
             }`}
           >
             {f}
@@ -171,28 +171,28 @@ export function AnomalyDetectionPanel() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.05 }}
-              className={`bg-white/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${sev.border} hover:bg-white/[0.05] transition-colors`}
+              className={`bg-card/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${sev.border} hover:bg-card/[0.05] transition-colors`}
             >
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className={`p-1.5 rounded-lg ${sev.bg} ${sev.color}`}>{sev.icon}</div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-white/40">{anomaly.id}</span>
+                      <span className="text-xs font-mono text-muted-foreground/80">{anomaly.id}</span>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${stat.color}`}>{stat.label}</span>
                     </div>
-                    <span className="text-sm font-medium text-white">{anomaly.type}</span>
+                    <span className="text-sm font-medium text-foreground">{anomaly.type}</span>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs font-mono text-white/40">{anomaly.confidence.toFixed(1)}%</div>
-                  <div className="text-[10px] text-white/20">confidence</div>
+                  <div className="text-xs font-mono text-muted-foreground/80">{anomaly.confidence.toFixed(1)}%</div>
+                  <div className="text-[10px] text-muted-foreground/50">confidence</div>
                 </div>
               </div>
 
-              <p className="text-xs text-white/50 leading-relaxed mb-2">{anomaly.description}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-2">{anomaly.description}</p>
 
-              <div className="flex items-center gap-3 text-[11px] text-white/30">
+              <div className="flex items-center gap-3 text-[11px] text-muted-foreground/70">
                 <span className="flex items-center gap-1"><UserX className="w-3 h-3" /> {anomaly.user}</span>
                 <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {anomaly.timestamp}</span>
                 {anomaly.location && (

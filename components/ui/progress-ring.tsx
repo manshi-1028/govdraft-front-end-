@@ -26,7 +26,7 @@ export function ProgressRing({ value, label, size = 40 }: ProgressRingProps) {
         r={radius}
         fill="none"
         strokeWidth={stroke}
-        className="stroke-white/15"
+        className="stroke-foreground/15"
       />
       <circle
         cx={size / 2}

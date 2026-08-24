@@ -92,22 +92,22 @@ const initialEvents: ActivityEvent[] = [
 ];
 
 const eventConfig = {
-  created: { icon: <FileText className="w-4 h-4" />, color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
-  edited: { icon: <Edit3 className="w-4 h-4" />, color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
-  viewed: { icon: <Eye className="w-4 h-4" />, color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/20" },
-  shared: { icon: <Share2 className="w-4 h-4" />, color: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/20" },
-  downloaded: { icon: <Download className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
-  approved: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
-  login: { icon: <UserPlus className="w-4 h-4" />, color: "text-white/60", bg: "bg-white/5", border: "border-white/10" },
-  classified: { icon: <Lock className="w-4 h-4" />, color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20" },
+  created: { icon: <FileText className="w-4 h-4" />, color: "text-accent", bg: "bg-accent/10", border: "border-accent/20" },
+  edited: { icon: <Edit3 className="w-4 h-4" />, color: "text-warning", bg: "bg-warning/10", border: "border-warning/20" },
+  viewed: { icon: <Eye className="w-4 h-4" />, color: "text-accent", bg: "bg-accent/10", border: "border-accent/20" },
+  shared: { icon: <Share2 className="w-4 h-4" />, color: "text-hover", bg: "bg-gold/10", border: "border-gold/20" },
+  downloaded: { icon: <Download className="w-4 h-4" />, color: "text-success", bg: "bg-success/10", border: "border-success/20" },
+  approved: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-success", bg: "bg-success/10", border: "border-success/20" },
+  login: { icon: <UserPlus className="w-4 h-4" />, color: "text-muted-foreground", bg: "bg-foreground/[0.04]", border: "border-border" },
+  classified: { icon: <Lock className="w-4 h-4" />, color: "text-destructive", bg: "bg-destructive/10", border: "border-destructive/20" },
 };
 
 const classificationColors = {
-  PUBLIC: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-  INTERNAL: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-  CONFIDENTIAL: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-  SECRET: "text-rose-400 bg-rose-500/10 border-rose-500/20",
-  "TOP SECRET": "text-violet-400 bg-violet-500/10 border-violet-500/20",
+  PUBLIC: "text-success bg-success/10 border-success/20",
+  INTERNAL: "text-accent bg-accent/10 border-accent/20",
+  CONFIDENTIAL: "text-warning bg-warning/10 border-warning/20",
+  SECRET: "text-destructive bg-destructive/10 border-destructive/20",
+  "TOP SECRET": "text-hover bg-gold/10 border-gold/20",
 };
 
 export function RealTimeActivityStream() {
@@ -151,14 +151,14 @@ export function RealTimeActivityStream() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Activity className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-lg font-semibold text-white">Real-Time Activity Stream</h3>
+          <Activity className="w-5 h-5 text-accent" />
+          <h3 className="text-lg font-semibold text-foreground">Real-Time Activity Stream</h3>
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
           </span>
         </div>
-        <span className="text-xs text-white/40 font-mono">{events.length} events</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">{events.length} events</span>
       </div>
 
       <div className="flex gap-1 overflow-x-auto pb-1">
@@ -167,7 +167,7 @@ export function RealTimeActivityStream() {
             key={opt.key}
             onClick={() => setFilter(opt.key)}
             className={`flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full transition-all whitespace-nowrap
-              ${filter === opt.key ? "bg-white/10 text-white border border-white/10" : "text-white/50 hover:text-white/80 hover:bg-white/5 border border-transparent"}`}
+              ${filter === opt.key ? "bg-foreground/[0.07] text-foreground border border-border" : "text-muted-foreground hover:text-foreground/80 hover:bg-foreground/[0.04] border border-transparent"}`}
           >
             <span className="font-mono">{opt.count}</span>
             {opt.label}
@@ -192,8 +192,8 @@ export function RealTimeActivityStream() {
                 <div className={`mt-0.5 ${config.color}`}>{config.icon}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-white">{event.user.name}</span>
-                    <span className="text-[10px] text-white/30 font-mono">{event.user.department}</span>
+                    <span className="text-sm font-medium text-foreground">{event.user.name}</span>
+                    <span className="text-[10px] text-muted-foreground/70 font-mono">{event.user.department}</span>
                     {event.classification && (
                       <span className={`text-[9px] px-1.5 py-0.5 rounded border font-mono uppercase tracking-wider ${classificationColors[event.classification as keyof typeof classificationColors] || ""}`}>
                         {event.classification}
@@ -201,12 +201,12 @@ export function RealTimeActivityStream() {
                     )}
                   </div>
                   {event.document && (
-                    <p className="text-xs text-white/70 mt-0.5 font-medium truncate">{event.document}</p>
+                    <p className="text-xs text-foreground/75 mt-0.5 font-medium truncate">{event.document}</p>
                   )}
-                  <p className="text-xs text-white/50 mt-0.5">{event.details}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{event.details}</p>
                   <div className="flex items-center gap-1 mt-1.5">
-                    <Clock className="w-3 h-3 text-white/30" />
-                    <span className="text-[10px] text-white/30 font-mono">{event.timestamp}</span>
+                    <Clock className="w-3 h-3 text-muted-foreground/70" />
+                    <span className="text-[10px] text-muted-foreground/70 font-mono">{event.timestamp}</span>
                   </div>
                 </div>
               </motion.div>

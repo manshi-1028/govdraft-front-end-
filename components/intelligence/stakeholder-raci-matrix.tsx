@@ -48,11 +48,11 @@ const matrix: Record<string, Record<string, RACI>> = {
 };
 
 const raciConfig = {
-  R: { label: "Responsible", color: "text-cyan-400", bg: "bg-cyan-500/15", border: "border-cyan-500/30", icon: <UserCog className="w-3 h-3" /> },
-  A: { label: "Accountable", color: "text-rose-400", bg: "bg-rose-500/15", border: "border-rose-500/30", icon: <UserCheck className="w-3 h-3" /> },
-  C: { label: "Consulted", color: "text-violet-400", bg: "bg-violet-500/15", border: "border-violet-500/30", icon: <MessageCircle className="w-3 h-3" /> },
-  I: { label: "Informed", color: "text-emerald-400", bg: "bg-emerald-500/15", border: "border-emerald-500/30", icon: <Eye className="w-3 h-3" /> },
-  "-": { label: "Not Involved", color: "text-white/20", bg: "bg-white/[0.03]", border: "border-white/[0.06]", icon: <div className="w-3 h-3" /> },
+  R: { label: "Responsible", color: "text-accent", bg: "bg-accent/15", border: "border-accent/30", icon: <UserCog className="w-3 h-3" /> },
+  A: { label: "Accountable", color: "text-destructive", bg: "bg-destructive/15", border: "border-destructive/30", icon: <UserCheck className="w-3 h-3" /> },
+  C: { label: "Consulted", color: "text-hover", bg: "bg-gold/15", border: "border-gold/30", icon: <MessageCircle className="w-3 h-3" /> },
+  I: { label: "Informed", color: "text-success", bg: "bg-success/15", border: "border-success/30", icon: <Eye className="w-3 h-3" /> },
+  "-": { label: "Not Involved", color: "text-muted-foreground/50", bg: "bg-card/[0.03]", border: "border-border", icon: <div className="w-3 h-3" /> },
 };
 
 export function StakeholderRACIMatrix() {
@@ -62,10 +62,10 @@ export function StakeholderRACIMatrix() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-violet-400" />
-          <h3 className="text-lg font-semibold text-white">Stakeholder RACI Matrix</h3>
+          <Users className="w-5 h-5 text-hover" />
+          <h3 className="text-lg font-semibold text-foreground">Stakeholder RACI Matrix</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Document: IT-POLICY-2024</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">Document: IT-POLICY-2024</span>
       </div>
 
       <div className="flex gap-2 flex-wrap">
@@ -73,40 +73,40 @@ export function StakeholderRACIMatrix() {
           <div key={key} className={`flex items-center gap-1.5 text-[10px] px-2 py-1 rounded-lg border ${config.bg} ${config.border} ${config.color}`}>
             {config.icon}
             <span className="font-bold">{key}</span>
-            <span className="text-white/50">{config.label}</span>
+            <span className="text-muted-foreground">{config.label}</span>
           </div>
         ))}
       </div>
 
-      <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+      <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/[0.06]">
-                <th className="text-left text-[10px] text-white/30 uppercase tracking-wider p-3 min-w-[180px]">Section</th>
+              <tr className="border-b border-border">
+                <th className="text-left text-[10px] text-muted-foreground/70 uppercase tracking-wider p-3 min-w-[180px]">Section</th>
                 {stakeholders.map((s) => (
                   <th key={s.id} className="text-center p-3 min-w-[80px]">
-                    <div className="w-8 h-8 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-[10px] font-bold text-violet-300 mx-auto mb-1">
+                    <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center text-[10px] font-bold text-hover mx-auto mb-1">
                       {s.avatar}
                     </div>
-                    <div className="text-[10px] text-white/50 whitespace-nowrap">{s.name}</div>
-                    <div className="text-[9px] text-white/30">{s.department}</div>
+                    <div className="text-[10px] text-muted-foreground whitespace-nowrap">{s.name}</div>
+                    <div className="text-[9px] text-muted-foreground/70">{s.department}</div>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-border">
               {sections.map((section, si) => (
                 <motion.tr
                   key={section.id}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: si * 0.05 }}
-                  className="hover:bg-white/[0.02] transition-colors"
+                  className="hover:bg-card/[0.02] transition-colors"
                 >
                   <td className="p-3">
-                    <div className="text-xs text-white font-medium">{section.name}</div>
-                    <div className="text-[10px] text-white/30">{section.description}</div>
+                    <div className="text-xs text-foreground font-medium">{section.name}</div>
+                    <div className="text-[10px] text-muted-foreground/70">{section.description}</div>
                   </td>
                   {stakeholders.map((sh) => {
                     const cell = matrix[section.id][sh.id];
@@ -137,10 +137,10 @@ export function StakeholderRACIMatrix() {
 
       <div className="grid grid-cols-4 gap-2">
         {[
-          { label: "Responsible", count: 6, color: "text-cyan-400", bg: "bg-cyan-500/5", border: "border-cyan-500/15" },
-          { label: "Accountable", count: 6, color: "text-rose-400", bg: "bg-rose-500/5", border: "border-rose-500/15" },
-          { label: "Consulted", count: 8, color: "text-violet-400", bg: "bg-violet-500/5", border: "border-violet-500/15" },
-          { label: "Informed", count: 5, color: "text-emerald-400", bg: "bg-emerald-500/5", border: "border-emerald-500/15" },
+          { label: "Responsible", count: 6, color: "text-accent", bg: "bg-accent/5", border: "border-accent/15" },
+          { label: "Accountable", count: 6, color: "text-destructive", bg: "bg-destructive/5", border: "border-destructive/15" },
+          { label: "Consulted", count: 8, color: "text-hover", bg: "bg-gold/5", border: "border-gold/15" },
+          { label: "Informed", count: 5, color: "text-success", bg: "bg-success/5", border: "border-success/15" },
         ].map((s, i) => (
           <motion.div
             key={s.label}
@@ -150,7 +150,7 @@ export function StakeholderRACIMatrix() {
             className={`${s.bg} ${s.border} border rounded-xl p-3 text-center`}
           >
             <div className={`text-lg font-bold font-mono ${s.color}`}>{s.count}</div>
-            <div className="text-[10px] text-white/30 uppercase tracking-wider">{s.label}</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">{s.label}</div>
           </motion.div>
         ))}
       </div>

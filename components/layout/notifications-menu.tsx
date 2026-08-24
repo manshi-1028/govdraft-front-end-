@@ -41,7 +41,7 @@ export function NotificationsMenu() {
         <Bell />
         <span
           aria-hidden
-          className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-aurora ring-2 ring-background"
+          className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-destructive ring-2 ring-background"
         />
       </Button>
 
@@ -54,10 +54,10 @@ export function NotificationsMenu() {
             transition={{ duration: 0.14 }}
             className="panel absolute right-0 z-50 mt-2 w-80 overflow-hidden bg-popover/95"
           >
-            <p className="border-b border-white/[0.07] px-4 py-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="border-b border-border px-4 py-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
               Notifications
             </p>
-            <ul className="divide-y divide-white/[0.05]">
+            <ul className="divide-y divide-border">
               {notifications.map((item) => (
                 <li key={item.id} className="px-4 py-3">
                   <p className="text-[13px] font-medium text-foreground">{item.title}</p>

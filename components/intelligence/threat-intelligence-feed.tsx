@@ -65,22 +65,22 @@ const initialAlerts: ThreatAlert[] = [
 
 const severityConfig = {
   critical: {
-    color: "border-rose-500/30 bg-rose-500/5",
-    badge: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-    icon: <ShieldAlert className="w-4 h-4 text-rose-400" />,
-    pulse: "bg-rose-500",
+    color: "border-destructive/30 bg-destructive/5",
+    badge: "bg-destructive/20 text-destructive border-destructive/30",
+    icon: <ShieldAlert className="w-4 h-4 text-destructive" />,
+    pulse: "bg-destructive",
   },
   warning: {
-    color: "border-amber-500/30 bg-amber-500/5",
-    badge: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-    icon: <AlertTriangle className="w-4 h-4 text-amber-400" />,
-    pulse: "bg-amber-500",
+    color: "border-warning/30 bg-warning/5",
+    badge: "bg-warning/20 text-warning border-warning/30",
+    icon: <AlertTriangle className="w-4 h-4 text-warning" />,
+    pulse: "bg-warning",
   },
   info: {
-    color: "border-cyan-500/30 bg-cyan-500/5",
-    badge: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
-    icon: <Info className="w-4 h-4 text-cyan-400" />,
-    pulse: "bg-cyan-500",
+    color: "border-accent/30 bg-accent/5",
+    badge: "bg-accent/20 text-accent border-accent/30",
+    icon: <Info className="w-4 h-4 text-accent" />,
+    pulse: "bg-accent",
   },
 };
 
@@ -111,11 +111,11 @@ export function ThreatIntelligenceFeed() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Radio className="w-5 h-5 text-rose-400" />
-          <h3 className="text-lg font-semibold text-white">Threat Intelligence Feed</h3>
+          <Radio className="w-5 h-5 text-destructive" />
+          <h3 className="text-lg font-semibold text-foreground">Threat Intelligence Feed</h3>
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-destructive"></span>
           </span>
         </div>
         <div className="flex gap-1">
@@ -125,8 +125,8 @@ export function ThreatIntelligenceFeed() {
               onClick={() => setFilter(f)}
               className={`text-[11px] px-2.5 py-1 rounded-lg capitalize transition-all ${
                 filter === f
-                  ? "bg-white/10 text-white border border-white/20"
-                  : "text-white/40 hover:text-white/60 border border-transparent"
+                  ? "bg-foreground/[0.07] text-foreground border border-foreground/15"
+                  : "text-muted-foreground/80 hover:text-muted-foreground border border-transparent"
               }`}
             >
               {f}
@@ -147,25 +147,25 @@ export function ThreatIntelligenceFeed() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 30, scale: 0.95 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className={`bg-white/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${config.color} hover:bg-white/[0.05] transition-colors group cursor-pointer`}
+                className={`bg-card/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${config.color} hover:bg-card/[0.05] transition-colors group cursor-pointer`}
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
                     {config.icon}
-                    <span className="text-xs font-mono text-white/40">{alert.id}</span>
+                    <span className="text-xs font-mono text-muted-foreground/80">{alert.id}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`text-[10px] px-2 py-0.5 rounded-full border font-medium uppercase ${config.badge}`}>
                       {alert.severity}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-white/20 group-hover:text-white/60 transition-colors" />
+                    <ExternalLink className="w-3 h-3 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors" />
                   </div>
                 </div>
 
-                <h4 className="text-sm font-medium text-white mb-1">{alert.title}</h4>
-                <p className="text-xs text-white/50 mb-3 leading-relaxed">{alert.description}</p>
+                <h4 className="text-sm font-medium text-foreground mb-1">{alert.title}</h4>
+                <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{alert.description}</p>
 
-                <div className="flex items-center gap-4 text-[11px] text-white/30">
+                <div className="flex items-center gap-4 text-[11px] text-muted-foreground/70">
                   <span className="flex items-center gap-1">
                     <ShieldAlert className="w-3 h-3" /> {alert.source}
                   </span>
@@ -178,7 +178,7 @@ export function ThreatIntelligenceFeed() {
                     </span>
                   )}
                   {alert.cve && (
-                    <span className="font-mono text-cyan-400/60">{alert.cve}</span>
+                    <span className="font-mono text-accent/60">{alert.cve}</span>
                   )}
                 </div>
               </motion.div>

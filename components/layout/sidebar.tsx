@@ -5,7 +5,7 @@ import { currentUser } from '@/lib/mock-data'
 
 function ComplianceCard() {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+    <div className="rounded-xl border border-border bg-card/[0.04] p-4">
       <div className="flex items-center gap-2">
         <Lock aria-hidden className="size-3.5 text-primary" />
         <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
@@ -21,10 +21,10 @@ function ComplianceCard() {
 
 function UserCard() {
   return (
-    <div className="flex items-center gap-3 border-t border-white/[0.07] px-5 py-4">
+    <div className="flex items-center gap-3 border-t border-border px-5 py-4">
       <span
         aria-hidden
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] font-mono text-[11px] text-foreground"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-card/[0.06] font-mono text-[11px] text-foreground"
       >
         {currentUser.initials}
       </span>
@@ -55,7 +55,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-white/[0.07] bg-sidebar lg:block">
+    <aside className="hidden w-64 shrink-0 border-r border-border bg-sidebar lg:block">
       <div className="sticky top-0 h-dvh">
         <SidebarBody />
       </div>

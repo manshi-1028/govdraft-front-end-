@@ -15,11 +15,11 @@ export function SearchField({ className }: { className?: string }) {
         id="workspace-search"
         type="search"
         placeholder="Search sessions, audit events, documents..."
-        className="h-9 w-full rounded-[10px] border border-white/10 bg-white/[0.04] pr-14 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:bg-white/[0.06]"
+        className="h-9 w-full rounded-[10px] border border-border bg-card/[0.04] pr-14 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:bg-card/[0.06]"
       />
       <kbd
         aria-hidden
-        className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded border border-border bg-foreground/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
       >
         ⌘K
       </kbd>

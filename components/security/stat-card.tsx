@@ -7,7 +7,7 @@ export function StatCard({ metric }: { metric: SecurityMetric }) {
   return (
     <div className="panel card-lift p-4">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex size-8 items-center justify-center rounded-[9px] border border-white/10 bg-white/[0.05]">
+        <div className="flex size-8 items-center justify-center rounded-[9px] border border-border bg-card/[0.05]">
           <Icon aria-hidden className="size-4 text-primary" />
         </div>
         {metric.progress !== undefined ? (

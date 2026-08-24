@@ -50,7 +50,7 @@ export function CommandPalette() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[20vh]"
+          className="fixed inset-0 z-[100] bg-foreground/40 backdrop-blur-sm flex items-start justify-center pt-[20vh]"
           onClick={() => setOpen(false)}
         >
           <motion.div
@@ -58,36 +58,36 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.96 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg mx-4 rounded-2xl border border-white/[0.08] bg-[#030712]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-lg mx-4 rounded-2xl border border-border bg-popover/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-4 border-b border-white/[0.06]">
-              <Search className="w-5 h-5 text-white/30" />
+            <div className="flex items-center gap-3 px-4 py-4 border-b border-border">
+              <Search className="w-5 h-5 text-muted-foreground/70" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search commands, pages, documents..."
-                className="flex-1 bg-transparent text-white text-sm outline-none placeholder:text-white/20"
+                className="flex-1 bg-transparent text-foreground text-sm outline-none placeholder:text-muted-foreground/50"
               />
-              <kbd className="px-2 py-1 rounded-md bg-white/[0.05] border border-white/[0.08] text-[10px] text-white/30 font-mono">ESC</kbd>
+              <kbd className="px-2 py-1 rounded-md bg-card/[0.05] border border-border text-[10px] text-muted-foreground/70 font-mono">ESC</kbd>
             </div>
             <div className="max-h-[320px] overflow-y-auto py-2">
               {filtered.length === 0 && (
-                <div className="py-8 text-center text-white/20 text-sm">No commands found</div>
+                <div className="py-8 text-center text-muted-foreground/50 text-sm">No commands found</div>
               )}
               {filtered.map((cmd, i) => (
                 <button
                   key={cmd.id}
                   onClick={() => run(cmd)}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.04] transition-colors group"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-card/[0.04] transition-colors group"
                 >
-                  <cmd.icon className="w-4 h-4 text-white/30 group-hover:text-cyan-400 transition-colors" />
-                  <span className="flex-1 text-left text-sm text-white/70 group-hover:text-white">{cmd.label}</span>
-                  <span className="text-[10px] text-white/20 font-mono">{cmd.shortcut}</span>
+                  <cmd.icon className="w-4 h-4 text-muted-foreground/70 group-hover:text-accent transition-colors" />
+                  <span className="flex-1 text-left text-sm text-foreground/75 group-hover:text-foreground">{cmd.label}</span>
+                  <span className="text-[10px] text-muted-foreground/50 font-mono">{cmd.shortcut}</span>
                 </button>
               ))}
             </div>
-            <div className="px-4 py-2.5 border-t border-white/[0.06] bg-white/[0.01] flex items-center gap-3 text-[10px] text-white/20 font-mono">
+            <div className="px-4 py-2.5 border-t border-border bg-card/[0.01] flex items-center gap-3 text-[10px] text-muted-foreground/50 font-mono">
               <span>↑↓ Navigate</span>
               <span>↵ Select</span>
               <span>⌘K Toggle</span>

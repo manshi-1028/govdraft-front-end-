@@ -27,10 +27,10 @@ const mockDrafts: Draft[] = [
 ];
 
 const statusConfig = {
-  drafting: { label: "Drafting", color: "text-slate-400", bg: "bg-slate-500/10", border: "border-slate-500/20", icon: FileEdit },
-  in_review: { label: "In Review", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20", icon: Clock },
-  changes_requested: { label: "Changes Requested", color: "text-orange-400", bg: "bg-orange-500/10", border: "border-orange-500/20", icon: AlertCircle },
-  approved: { label: "Approved", color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20", icon: CheckCircle },
+  drafting: { label: "Drafting", color: "text-muted-foreground", bg: "bg-muted-foreground/10", border: "border-muted-foreground/20", icon: FileEdit },
+  in_review: { label: "In Review", color: "text-warning", bg: "bg-warning/10", border: "border-warning/20", icon: Clock },
+  changes_requested: { label: "Changes Requested", color: "text-warning", bg: "bg-warning/10", border: "border-warning/20", icon: AlertCircle },
+  approved: { label: "Approved", color: "text-success", bg: "bg-success/10", border: "border-success/20", icon: CheckCircle },
 };
 
 export default function DraftsPage() {
@@ -54,9 +54,9 @@ export default function DraftsPage() {
           { label: "Approved", value: "6", color: "emerald" },
         ].map((stat, i) => (
           <motion.div key={stat.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.35 }}
-            className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
-            <p className="text-[11px] font-medium text-white/40 uppercase tracking-wider mb-1">{stat.label}</p>
-            <p className="text-2xl font-bold text-white">{stat.value}</p>
+            className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-5">
+            <p className="text-[11px] font-medium text-muted-foreground/80 uppercase tracking-wider mb-1">{stat.label}</p>
+            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
           </motion.div>
         ))}
       </div>
@@ -68,14 +68,14 @@ export default function DraftsPage() {
             <button key={f} onClick={() => setFilter(f)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                 filter === f
-                  ? "bg-white/[0.1] text-white border border-white/[0.15]"
-                  : "text-white/50 hover:text-white/80 hover:bg-white/[0.05] border border-transparent"
+                  ? "bg-card/[0.1] text-foreground border border-border"
+                  : "text-muted-foreground hover:text-foreground/80 hover:bg-card/[0.05] border border-transparent"
               }`}>
               {f === "all" ? "All" : f.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </button>
           ))}
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-medium rounded-xl transition-all">
+        <button className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-accent to-gold hover:from-accent hover:to-gold text-accent-foreground text-sm font-medium rounded-xl transition-all">
           <Plus className="w-4 h-4" /> New Draft
         </button>
       </div>
@@ -87,17 +87,17 @@ export default function DraftsPage() {
           const StatusIcon = status.icon;
           return (
             <motion.div key={draft.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.3 }}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5 hover:bg-white/[0.05] hover:border-white/[0.12] transition-all group cursor-pointer">
+              className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-5 hover:bg-card/[0.05] hover:border-border transition-all group cursor-pointer">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-base font-semibold text-white group-hover:text-cyan-400 transition-colors">{draft.title}</h3>
+                    <h3 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">{draft.title}</h3>
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-full border ${status.bg} ${status.color} ${status.border}`}>
                       <StatusIcon className="w-3 h-3" /> {status.label}
                     </span>
                   </div>
-                  <p className="text-sm text-white/40 mb-3">{draft.documentType}</p>
-                  <div className="flex items-center gap-6 text-xs text-white/40">
+                  <p className="text-sm text-muted-foreground/80 mb-3">{draft.documentType}</p>
+                  <div className="flex items-center gap-6 text-xs text-muted-foreground/80">
                     <span className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" /> Last edited {draft.lastEdited}
                     </span>
@@ -111,10 +111,10 @@ export default function DraftsPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button className="p-2 rounded-lg hover:bg-white/[0.08] text-white/40 hover:text-white transition-colors">
+                  <button className="p-2 rounded-lg hover:bg-card/[0.08] text-muted-foreground/80 hover:text-foreground transition-colors">
                     <Send className="w-4 h-4" />
                   </button>
-                  <button className="p-2 rounded-lg hover:bg-white/[0.08] text-white/40 hover:text-white transition-colors">
+                  <button className="p-2 rounded-lg hover:bg-card/[0.08] text-muted-foreground/80 hover:text-foreground transition-colors">
                     <MoreHorizontal className="w-4 h-4" />
                   </button>
                 </div>
@@ -125,7 +125,7 @@ export default function DraftsPage() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="py-16 text-center text-white/30 text-sm">No drafts match the selected filter.</div>
+        <div className="py-16 text-center text-muted-foreground/70 text-sm">No drafts match the selected filter.</div>
       )}
     </AppShell>
   );

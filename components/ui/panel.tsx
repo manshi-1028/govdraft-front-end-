@@ -9,7 +9,7 @@ function PanelHeader({ className, ...props }: React.ComponentProps<'header'>) {
   return (
     <header
       className={cn(
-        'flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.07] px-6 py-5',
+        'flex flex-wrap items-start justify-between gap-4 border-b border-border px-6 py-5',
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ function PanelFooter({ className, ...props }: React.ComponentProps<'footer'>) {
   return (
     <footer
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] px-6 py-4',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4',
         className,
       )}
       {...props}

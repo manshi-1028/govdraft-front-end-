@@ -73,10 +73,10 @@ export default function DashboardPage() {
                 </Link>
               </div>
 
-              <ul className="flex flex-col divide-y divide-white/[0.06]">
+              <ul className="flex flex-col divide-y divide-border">
                 {recentDocuments.map((doc) => (
                   <li key={doc.id} className="flex items-center gap-3 py-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-white/10 bg-white/[0.05]">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-border bg-card/[0.05]">
                       <FileText aria-hidden className="size-4 text-primary" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export default function DashboardPage() {
                         Updated {doc.updatedAt}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+                    <span className="shrink-0 rounded-full border border-border bg-card/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                       {doc.status}
                     </span>
                   </li>

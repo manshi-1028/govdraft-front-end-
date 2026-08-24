@@ -33,17 +33,17 @@ const mockDiff: DiffLine[] = [
 ];
 
 const lineColors = {
-  context: "bg-transparent text-white/70",
-  addition: "bg-emerald-500/10 text-emerald-300 border-l-2 border-emerald-500",
-  deletion: "bg-rose-500/10 text-rose-300 border-l-2 border-rose-500",
-  info: "bg-violet-500/10 text-violet-300 border-l-2 border-violet-500",
+  context: "bg-transparent text-foreground/75",
+  addition: "bg-success/10 text-success border-l-2 border-success",
+  deletion: "bg-destructive/10 text-destructive border-l-2 border-destructive",
+  info: "bg-gold/10 text-hover border-l-2 border-gold",
 };
 
 const lineNumbers = {
-  context: "text-white/20",
-  addition: "text-emerald-500/40",
-  deletion: "text-rose-500/40",
-  info: "text-violet-500/40",
+  context: "text-muted-foreground/50",
+  addition: "text-success/40",
+  deletion: "text-destructive/40",
+  info: "text-hover/40",
 };
 
 export function DocumentDiffViewer() {
@@ -61,34 +61,34 @@ export function DocumentDiffViewer() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <GitCompare className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-lg font-semibold text-white">Document Diff Viewer</h3>
+          <GitCompare className="w-5 h-5 text-accent" />
+          <h3 className="text-lg font-semibold text-foreground">Document Diff Viewer</h3>
         </div>
         <div className="flex items-center gap-3 text-xs font-mono">
-          <span className="text-emerald-400">+{stats.additions}</span>
-          <span className="text-rose-400">−{stats.deletions}</span>
-          <span className="text-white/30">~{stats.unchanged}</span>
+          <span className="text-success">+{stats.additions}</span>
+          <span className="text-destructive">−{stats.deletions}</span>
+          <span className="text-muted-foreground/70">~{stats.unchanged}</span>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4">
+        <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4">
           <div className="flex items-center gap-2 mb-2">
-            <FileText className="w-4 h-4 text-rose-400" />
-            <span className="text-sm font-medium text-white/60">Version 2.1</span>
+            <FileText className="w-4 h-4 text-destructive" />
+            <span className="text-sm font-medium text-muted-foreground">Version 2.1</span>
           </div>
-          <div className="flex items-center gap-3 text-xs text-white/40">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground/80">
             <span className="flex items-center gap-1"><User className="w-3 h-3" /> Rajesh Kumar</span>
             <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> 3 days ago</span>
           </div>
         </div>
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4">
+        <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4">
           <div className="flex items-center gap-2 mb-2">
-            <FileText className="w-4 h-4 text-emerald-400" />
-            <span className="text-sm font-medium text-white">Version 2.2</span>
-            <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded">CURRENT</span>
+            <FileText className="w-4 h-4 text-success" />
+            <span className="text-sm font-medium text-foreground">Version 2.2</span>
+            <span className="text-[10px] px-1.5 py-0.5 bg-success/20 text-success rounded">CURRENT</span>
           </div>
-          <div className="flex items-center gap-3 text-xs text-white/40">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground/80">
             <span className="flex items-center gap-1"><User className="w-3 h-3" /> Priya Sharma</span>
             <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> 5 hours ago</span>
           </div>
@@ -97,17 +97,17 @@ export function DocumentDiffViewer() {
 
       <button
         onClick={() => setShowUnchanged(!showUnchanged)}
-        className="flex items-center gap-2 text-xs text-white/40 hover:text-white/60 transition-colors"
+        className="flex items-center gap-2 text-xs text-muted-foreground/80 hover:text-muted-foreground transition-colors"
       >
         <ChevronDown className={`w-3 h-3 transition-transform ${showUnchanged ? "" : "-rotate-90"}`} />
         {showUnchanged ? "Hide unchanged lines" : "Show unchanged lines"}
       </button>
 
-      <div className="bg-[#0a0f1c] border border-white/[0.08] rounded-2xl overflow-hidden font-mono text-sm">
-        <div className="flex border-b border-white/[0.06]">
-          <div className="w-14 py-3 px-2 text-right text-xs text-white/20 border-r border-white/[0.06]">Old</div>
-          <div className="w-14 py-3 px-2 text-right text-xs text-white/20 border-r border-white/[0.06]">New</div>
-          <div className="flex-1 py-3 px-4 text-xs text-white/20">Content</div>
+      <div className="bg-popover border border-border rounded-2xl overflow-hidden font-mono text-sm">
+        <div className="flex border-b border-border">
+          <div className="w-14 py-3 px-2 text-right text-xs text-muted-foreground/50 border-r border-border">Old</div>
+          <div className="w-14 py-3 px-2 text-right text-xs text-muted-foreground/50 border-r border-border">New</div>
+          <div className="flex-1 py-3 px-4 text-xs text-muted-foreground/50">Content</div>
         </div>
         <div className="max-h-[400px] overflow-y-auto">
           {filteredDiff.map((line, index) => (
@@ -118,10 +118,10 @@ export function DocumentDiffViewer() {
               transition={{ duration: 0.2, delay: index * 0.02 }}
               className={`flex ${lineColors[line.type]}`}
             >
-              <div className={`w-14 py-1 px-2 text-right text-xs border-r border-white/[0.04] ${lineNumbers[line.type]}`}>
+              <div className={`w-14 py-1 px-2 text-right text-xs border-r border-border ${lineNumbers[line.type]}`}>
                 {line.oldLine || ""}
               </div>
-              <div className={`w-14 py-1 px-2 text-right text-xs border-r border-white/[0.04] ${lineNumbers[line.type]}`}>
+              <div className={`w-14 py-1 px-2 text-right text-xs border-r border-border ${lineNumbers[line.type]}`}>
                 {line.newLine || ""}
               </div>
               <div className="flex-1 py-1 px-4 whitespace-pre-wrap break-all">

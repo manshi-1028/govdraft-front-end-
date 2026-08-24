@@ -86,8 +86,8 @@ export function GovChatAssistant() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-violet-600 
-                   shadow-lg shadow-cyan-500/20 flex items-center justify-center text-white border border-white/10 
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-accent to-gold 
+                   shadow-lg shadow-accent/20 flex items-center justify-center text-foreground border border-border 
                    backdrop-blur-xl"
       >
         <AnimatePresence mode="wait">
@@ -125,35 +125,35 @@ export function GovChatAssistant() {
               expanded
                 ? "inset-4 md:inset-10 max-w-none max-h-none"
                 : "bottom-24 right-6 w-[380px] max-h-[600px]"
-            } rounded-2xl border border-white/[0.08] bg-[#030712]/95 backdrop-blur-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden`}
+            } rounded-2xl border border-border bg-popover/95 backdrop-blur-2xl shadow-2xl shadow-foreground/10 flex flex-col overflow-hidden`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-card/[0.02]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-500/20 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-cyan-400" />
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/20 to-gold/20 border border-accent/20 flex items-center justify-center">
+                  <Bot className="w-4 h-4 text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-white">Sutraधार Assistant</h4>
+                  <h4 className="text-sm font-semibold text-foreground">Sutraधार Assistant</h4>
                   <div className="flex items-center gap-1.5">
                     <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
                     </span>
-                    <span className="text-[10px] text-white/40 font-mono">SECURE MODE · AI v2.4</span>
+                    <span className="text-[10px] text-muted-foreground/80 font-mono">SECURE MODE · AI v2.4</span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setExpanded(!expanded)}
-                  className="p-1.5 rounded-lg text-white/40 hover:text-white/70 hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-lg text-muted-foreground/80 hover:text-foreground/75 hover:bg-foreground/[0.04] transition-colors"
                 >
                   {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={() => setOpen(false)}
-                  className="p-1.5 rounded-lg text-white/40 hover:text-white/70 hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-lg text-muted-foreground/80 hover:text-foreground/75 hover:bg-foreground/[0.04] transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -172,8 +172,8 @@ export function GovChatAssistant() {
                   <div
                     className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border ${
                       msg.role === "assistant"
-                        ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400"
-                        : "bg-white/5 border-white/10 text-white/60"
+                        ? "bg-accent/10 border-accent/20 text-accent"
+                        : "bg-foreground/[0.04] border-border text-muted-foreground"
                     }`}
                   >
                     {msg.role === "assistant" ? <Bot className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
@@ -181,12 +181,12 @@ export function GovChatAssistant() {
                   <div
                     className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed ${
                       msg.role === "assistant"
-                        ? "bg-white/[0.03] border border-white/[0.06] text-white/90 rounded-tl-sm"
-                        : "bg-cyan-500/10 border border-cyan-500/20 text-cyan-100 rounded-tr-sm"
+                        ? "bg-card/[0.03] border border-border text-foreground/90 rounded-tl-sm"
+                        : "bg-accent/10 border border-accent/20 text-accent-foreground rounded-tr-sm"
                     }`}
                   >
                     {msg.content}
-                    <div className={`text-[9px] mt-1.5 font-mono ${msg.role === "assistant" ? "text-white/25" : "text-cyan-400/40"}`}>
+                    <div className={`text-[9px] mt-1.5 font-mono ${msg.role === "assistant" ? "text-muted-foreground/60" : "text-accent/40"}`}>
                       {msg.timestamp}
                     </div>
                   </div>
@@ -198,12 +198,12 @@ export function GovChatAssistant() {
                   animate={{ opacity: 1 }}
                   className="flex gap-2.5"
                 >
-                  <div className="w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
-                    <Bot className="w-3.5 h-3.5 text-cyan-400" />
+                  <div className="w-7 h-7 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
+                    <Bot className="w-3.5 h-3.5 text-accent" />
                   </div>
-                  <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl rounded-tl-sm px-3.5 py-2.5 flex items-center gap-1.5">
-                    <Loader2 className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
-                    <span className="text-[11px] text-white/40 font-mono">Analyzing classified data...</span>
+                  <div className="bg-card/[0.03] border border-border rounded-2xl rounded-tl-sm px-3.5 py-2.5 flex items-center gap-1.5">
+                    <Loader2 className="w-3.5 h-3.5 text-accent animate-spin" />
+                    <span className="text-[11px] text-muted-foreground/80 font-mono">Analyzing classified data...</span>
                   </div>
                 </motion.div>
               )}
@@ -216,8 +216,8 @@ export function GovChatAssistant() {
                   <button
                     key={prompt}
                     onClick={() => handleSend(prompt)}
-                    className="text-[10px] px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02] 
-                               text-white/50 hover:text-cyan-300 hover:border-cyan-500/20 hover:bg-cyan-500/5 
+                    className="text-[10px] px-2.5 py-1 rounded-full border border-border bg-card/[0.02] 
+                               text-muted-foreground hover:text-accent hover:border-accent/20 hover:bg-accent/5 
                                transition-all"
                   >
                     {prompt}
@@ -227,25 +227,25 @@ export function GovChatAssistant() {
             )}
 
             {/* Input */}
-            <div className="p-3 border-t border-white/[0.06] bg-white/[0.02]">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] focus-within:border-cyan-500/30 transition-colors">
-                <Sparkles className="w-4 h-4 text-cyan-400/50 shrink-0" />
+            <div className="p-3 border-t border-border bg-card/[0.02]">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card/[0.03] border border-border focus-within:border-accent/30 transition-colors">
+                <Sparkles className="w-4 h-4 text-accent/50 shrink-0" />
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSend(input)}
                   placeholder="Ask about documents, compliance, or security..."
-                  className="flex-1 bg-transparent text-[13px] text-white placeholder:text-white/20 outline-none"
+                  className="flex-1 bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground/50 outline-none"
                 />
                 <button
                   onClick={() => handleSend(input)}
                   disabled={!input.trim() || loading}
-                  className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 disabled:opacity-30 disabled:hover:bg-cyan-500/10 transition-colors"
+                  className="p-1.5 rounded-lg bg-accent/10 text-accent hover:bg-accent/20 disabled:opacity-30 disabled:hover:bg-accent/10 transition-colors"
                 >
                   <Send className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[9px] text-white/20 text-center mt-1.5 font-mono">
+              <p className="text-[9px] text-muted-foreground/50 text-center mt-1.5 font-mono">
                 Sutraधार processes data locally · No external LLM calls
               </p>
             </div>

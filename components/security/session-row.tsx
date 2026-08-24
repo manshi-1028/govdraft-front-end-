@@ -27,7 +27,7 @@ export function SessionRow({ session, onRevoke }: SessionRowProps) {
   return (
     <tr
       className={cn(
-        'group/row border-b border-white/[0.06] transition-colors last:border-b-0 hover:bg-white/[0.02]',
+        'group/row border-b border-border transition-colors last:border-b-0 hover:bg-card/[0.02]',
         session.isCurrent && 'bg-primary/[0.04]',
       )}
     >
@@ -78,7 +78,7 @@ export function SessionCard({ session, onRevoke }: SessionRowProps) {
   return (
     <div
       className={cn(
-        'relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-4',
+        'relative rounded-xl border border-border bg-card/[0.02] p-4',
         session.isCurrent && 'border-primary/20 bg-primary/[0.05]',
       )}
     >

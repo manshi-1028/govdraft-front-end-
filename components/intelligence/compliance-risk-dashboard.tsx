@@ -94,8 +94,8 @@ function CircularScore({ score, size = 120 }: { score: number; size?: number }) 
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl font-bold text-white font-mono">{score}</span>
-        <span className="text-[10px] text-white/40 uppercase tracking-wider">Score</span>
+        <span className="text-2xl font-bold text-foreground font-mono">{score}</span>
+        <span className="text-[10px] text-muted-foreground/80 uppercase tracking-wider">Score</span>
       </div>
     </div>
   );
@@ -103,15 +103,15 @@ function CircularScore({ score, size = 120 }: { score: number; size?: number }) 
 
 function CategoryCard({ category, index }: { category: ComplianceCategory; index: number }) {
   const statusColors = {
-    pass: "border-emerald-500/20 bg-emerald-500/5",
-    warning: "border-amber-500/20 bg-amber-500/5",
-    critical: "border-rose-500/20 bg-rose-500/5",
+    pass: "border-success/20 bg-success/5",
+    warning: "border-warning/20 bg-warning/5",
+    critical: "border-destructive/20 bg-destructive/5",
   };
 
   const statusIcons = {
-    pass: <ShieldCheck className="w-4 h-4 text-emerald-400" />,
-    warning: <AlertTriangle className="w-4 h-4 text-amber-400" />,
-    critical: <ShieldAlert className="w-4 h-4 text-rose-400" />,
+    pass: <ShieldCheck className="w-4 h-4 text-success" />,
+    warning: <AlertTriangle className="w-4 h-4 text-warning" />,
+    critical: <ShieldAlert className="w-4 h-4 text-destructive" />,
   };
 
   return (
@@ -119,38 +119,38 @@ function CategoryCard({ category, index }: { category: ComplianceCategory; index
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`bg-white/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${statusColors[category.status]}`}
+      className={`bg-card/[0.03] backdrop-blur-xl border rounded-2xl p-4 ${statusColors[category.status]}`}
     >
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-white/[0.06] rounded-lg text-white/60">
+          <div className="p-1.5 bg-card/[0.06] rounded-lg text-muted-foreground">
             {category.icon}
           </div>
-          <span className="text-sm font-medium text-white">{category.name}</span>
+          <span className="text-sm font-medium text-foreground">{category.name}</span>
         </div>
         <div className="flex items-center gap-2">
           {statusIcons[category.status]}
-          <span className="text-lg font-bold text-white font-mono">{category.score}</span>
+          <span className="text-lg font-bold text-foreground font-mono">{category.score}</span>
         </div>
       </div>
 
-      <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-3">
+      <div className="h-1.5 bg-card/[0.06] rounded-full overflow-hidden mb-3">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${category.score}%` }}
           transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
           className={`h-full rounded-full ${
-            category.score >= 80 ? "bg-emerald-500" : category.score >= 60 ? "bg-amber-500" : "bg-rose-500"
+            category.score >= 80 ? "bg-success" : category.score >= 60 ? "bg-warning" : "bg-destructive"
           }`}
         />
       </div>
 
       <div className="space-y-1">
         {category.details.map((detail, i) => (
-          <div key={i} className="flex items-center gap-2 text-xs text-white/50">
+          <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
             <div className={`w-1 h-1 rounded-full ${
-              category.status === "pass" ? "bg-emerald-500" :
-              category.status === "warning" ? "bg-amber-500" : "bg-rose-500"
+              category.status === "pass" ? "bg-success" :
+              category.status === "warning" ? "bg-warning" : "bg-destructive"
             }`} />
             {detail}
           </div>
@@ -165,26 +165,26 @@ export function ComplianceRiskDashboard() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-lg font-semibold text-white">Compliance & Risk Dashboard</h3>
+          <ShieldCheck className="w-5 h-5 text-accent" />
+          <h3 className="text-lg font-semibold text-foreground">Compliance & Risk Dashboard</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Last audited: 2 hours ago</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">Last audited: 2 hours ago</span>
       </div>
 
-      <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 flex items-center gap-6">
+      <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-6 flex items-center gap-6">
         <CircularScore score={overallScore} />
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <h4 className="text-xl font-semibold text-white">
+            <h4 className="text-xl font-semibold text-foreground">
               {overallScore >= 80 ? "Compliant" : overallScore >= 60 ? "At Risk" : "Critical"}
             </h4>
             {overallScore >= 80 ? (
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-success" />
             ) : (
-              <TrendingDown className="w-4 h-4 text-rose-400" />
+              <TrendingDown className="w-4 h-4 text-destructive" />
             )}
           </div>
-          <p className="text-sm text-white/50 mb-3">
+          <p className="text-sm text-muted-foreground mb-3">
             {overallScore >= 80
               ? "Your organization meets all mandatory security requirements."
               : overallScore >= 60
@@ -192,9 +192,9 @@ export function ComplianceRiskDashboard() {
               : "Critical vulnerabilities detected. Immediate action required."}
           </p>
           <div className="flex gap-4 text-xs font-mono">
-            <span className="text-emerald-400">{categories.filter((c) => c.status === "pass").length} Passing</span>
-            <span className="text-amber-400">{categories.filter((c) => c.status === "warning").length} Warning</span>
-            <span className="text-rose-400">{categories.filter((c) => c.status === "critical").length} Critical</span>
+            <span className="text-success">{categories.filter((c) => c.status === "pass").length} Passing</span>
+            <span className="text-warning">{categories.filter((c) => c.status === "warning").length} Warning</span>
+            <span className="text-destructive">{categories.filter((c) => c.status === "critical").length} Critical</span>
           </div>
         </div>
       </div>

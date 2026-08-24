@@ -77,16 +77,16 @@ const initialNotifications: Notification[] = [
 ];
 
 const typeConfig = {
-  security: { icon: <Shield className="w-4 h-4" />, color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20" },
-  approval: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
-  system: { icon: <Info className="w-4 h-4" />, color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/20" },
-  document: { icon: <FileText className="w-4 h-4" />, color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
+  security: { icon: <Shield className="w-4 h-4" />, color: "text-destructive", bg: "bg-destructive/10", border: "border-destructive/20" },
+  approval: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-success", bg: "bg-success/10", border: "border-success/20" },
+  system: { icon: <Info className="w-4 h-4" />, color: "text-accent", bg: "bg-accent/10", border: "border-accent/20" },
+  document: { icon: <FileText className="w-4 h-4" />, color: "text-warning", bg: "bg-warning/10", border: "border-warning/20" },
 };
 
 const priorityDot = {
-  high: "bg-rose-500",
-  normal: "bg-amber-500",
-  low: "bg-blue-500",
+  high: "bg-destructive",
+  normal: "bg-warning",
+  low: "bg-accent",
 };
 
 export function NotificationCenter() {
@@ -134,7 +134,7 @@ export function NotificationCenter() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(!open)}
-        className="relative p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white hover:bg-white/[0.06] transition-colors"
+        className="relative p-2.5 rounded-xl bg-card/[0.03] border border-border text-muted-foreground hover:text-foreground hover:bg-card/[0.06] transition-colors"
       >
         <Bell className="w-5 h-5" />
         <AnimatePresence>
@@ -143,7 +143,7 @@ export function NotificationCenter() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-[#030712]"
+              className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center border-2 border-background"
             >
               {unreadCount > 9 ? "9+" : unreadCount}
             </motion.span>
@@ -159,17 +159,17 @@ export function NotificationCenter() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.96 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="absolute right-0 top-14 w-[380px] rounded-2xl border border-white/[0.08] bg-[#030712]/98 backdrop-blur-2xl shadow-2xl shadow-black/50 overflow-hidden z-50"
+            className="absolute right-0 top-14 w-[380px] rounded-2xl border border-border bg-popover/98 backdrop-blur-2xl shadow-2xl shadow-foreground/10 overflow-hidden z-50"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center">
-                  <Bell className="w-4 h-4 text-cyan-400" />
+                <div className="w-8 h-8 rounded-lg bg-card/[0.03] border border-border flex items-center justify-center">
+                  <Bell className="w-4 h-4 text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Notifications</h3>
-                  <p className="text-[10px] text-white/30 font-mono">
+                  <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
+                  <p className="text-[10px] text-muted-foreground/70 font-mono">
                     {unreadCount} unread · {notifications.length} total
                   </p>
                 </div>
@@ -177,14 +177,14 @@ export function NotificationCenter() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={markAllRead}
-                  className="p-1.5 rounded-lg text-white/30 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-muted-foreground/70 hover:text-success hover:bg-success/10 transition-colors"
                   title="Mark all read"
                 >
                   <Eye className="w-4 h-4" />
                 </button>
                 <button
                   onClick={clearAll}
-                  className="p-1.5 rounded-lg text-white/30 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-muted-foreground/70 hover:text-destructive hover:bg-destructive/10 transition-colors"
                   title="Clear all"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -205,8 +205,8 @@ export function NotificationCenter() {
                   onClick={() => setFilter(tab.key)}
                   className={`text-[10px] px-2.5 py-1 rounded-full border transition-all font-mono uppercase tracking-wider
                     ${filter === tab.key
-                      ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/20"
-                      : "bg-transparent text-white/30 border-white/[0.06] hover:text-white/50 hover:bg-white/5"
+                      ? "bg-accent/10 text-accent border-accent/20"
+                      : "bg-transparent text-muted-foreground/70 border-border hover:text-muted-foreground hover:bg-foreground/[0.04]"
                     }`}
                 >
                   {tab.label}
@@ -223,8 +223,8 @@ export function NotificationCenter() {
                     animate={{ opacity: 1 }}
                     className="py-8 text-center"
                   >
-                    <Bell className="w-8 h-8 text-white/10 mx-auto mb-2" />
-                    <p className="text-xs text-white/20">No notifications</p>
+                    <Bell className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
+                    <p className="text-xs text-muted-foreground/50">No notifications</p>
                   </motion.div>
                 ) : (
                   filtered.map((n) => {
@@ -239,26 +239,26 @@ export function NotificationCenter() {
                         onClick={() => markAsRead(n.id)}
                         className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer group
                           ${n.read
-                            ? "bg-transparent border-transparent hover:bg-white/[0.02]"
+                            ? "bg-transparent border-transparent hover:bg-card/[0.02]"
                             : `${cfg.bg} ${cfg.border} hover:brightness-110`
                           }`}
                       >
                         <div className={`mt-0.5 ${cfg.color}`}>{cfg.icon}</div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className={`text-xs font-medium ${n.read ? "text-white/50" : "text-white"}`}>
+                            <span className={`text-xs font-medium ${n.read ? "text-muted-foreground" : "text-foreground"}`}>
                               {n.title}
                             </span>
                             {!n.read && (
                               <span className={`w-1.5 h-1.5 rounded-full ${priorityDot[n.priority]}`} />
                             )}
                           </div>
-                          <p className={`text-[11px] mt-0.5 ${n.read ? "text-white/25" : "text-white/50"}`}>
+                          <p className={`text-[11px] mt-0.5 ${n.read ? "text-muted-foreground/60" : "text-muted-foreground"}`}>
                             {n.message}
                           </p>
                           <div className="flex items-center gap-1 mt-1.5">
-                            <Clock className="w-2.5 h-2.5 text-white/20" />
-                            <span className="text-[9px] text-white/20 font-mono">{n.timestamp}</span>
+                            <Clock className="w-2.5 h-2.5 text-muted-foreground/50" />
+                            <span className="text-[9px] text-muted-foreground/50 font-mono">{n.timestamp}</span>
                           </div>
                         </div>
                         {!n.read && (
@@ -267,7 +267,7 @@ export function NotificationCenter() {
                               e.stopPropagation();
                               markAsRead(n.id);
                             }}
-                            className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-white/20 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all"
+                            className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-muted-foreground/50 hover:text-success hover:bg-success/10 transition-all"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                           </button>
@@ -280,11 +280,11 @@ export function NotificationCenter() {
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3 border-t border-white/[0.06] bg-white/[0.01] flex items-center justify-between">
-              <button className="flex items-center gap-1.5 text-[10px] text-white/30 hover:text-white/50 transition-colors font-mono">
+            <div className="px-5 py-3 border-t border-border bg-card/[0.01] flex items-center justify-between">
+              <button className="flex items-center gap-1.5 text-[10px] text-muted-foreground/70 hover:text-muted-foreground transition-colors font-mono">
                 <Settings className="w-3 h-3" /> Preferences
               </button>
-              <span className="text-[9px] text-white/15 font-mono">E-Sutraधार SIH v2.4</span>
+              <span className="text-[9px] text-muted-foreground/40 font-mono">E-Sutraधार SIH v2.4</span>
             </div>
           </motion.div>
         )}

@@ -62,21 +62,21 @@ const mockDocs: SimilarDocument[] = [
 ];
 
 const classificationColors = {
-  PUBLIC: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  INTERNAL: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  CONFIDENTIAL: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  SECRET: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-  "TOP SECRET": "bg-violet-500/20 text-violet-400 border-violet-500/30",
+  PUBLIC: "bg-success/20 text-success border-success/30",
+  INTERNAL: "bg-accent/20 text-accent border-accent/30",
+  CONFIDENTIAL: "bg-warning/20 text-warning border-warning/30",
+  SECRET: "bg-destructive/20 text-destructive border-destructive/30",
+  "TOP SECRET": "bg-gold/20 text-hover border-gold/30",
 };
 
 function SimilarityBar({ score }: { score: number }) {
-  let color = "bg-emerald-500";
-  if (score < 80) color = "bg-cyan-500";
-  if (score < 70) color = "bg-amber-500";
+  let color = "bg-success";
+  if (score < 80) color = "bg-accent";
+  if (score < 70) color = "bg-warning";
 
   return (
     <div className="flex items-center gap-3">
-      <div className="flex-1 h-2 bg-white/[0.06] rounded-full overflow-hidden">
+      <div className="flex-1 h-2 bg-card/[0.06] rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${score}%` }}
@@ -84,7 +84,7 @@ function SimilarityBar({ score }: { score: number }) {
           className={`h-full rounded-full ${color}`}
         />
       </div>
-      <span className="text-sm font-mono text-white/80 w-10 text-right">{score}%</span>
+      <span className="text-sm font-mono text-foreground/80 w-10 text-right">{score}%</span>
     </div>
   );
 }
@@ -94,10 +94,10 @@ export function AISimilarityEngine() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-lg font-semibold text-white">AI Similarity Engine</h3>
+          <Sparkles className="w-5 h-5 text-accent" />
+          <h3 className="text-lg font-semibold text-foreground">AI Similarity Engine</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Powered by E-Sutraधार AI</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">Powered by E-Sutraधार AI</span>
       </div>
 
       <div className="space-y-3">
@@ -107,21 +107,21 @@ export function AISimilarityEngine() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.1 }}
-            className="group bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4 hover:bg-white/[0.05] transition-colors cursor-pointer"
+            className="group bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4 hover:bg-card/[0.05] transition-colors cursor-pointer"
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-start gap-3">
-                <div className="p-2 bg-cyan-500/10 rounded-xl">
-                  <FileText className="w-5 h-5 text-cyan-400" />
+                <div className="p-2 bg-accent/10 rounded-xl">
+                  <FileText className="w-5 h-5 text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors">
+                  <h4 className="text-sm font-medium text-foreground group-hover:text-accent transition-colors">
                     {doc.title}
                   </h4>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs text-white/40">{doc.department}</span>
-                    <span className="text-white/20">·</span>
-                    <span className="text-xs text-white/40 font-mono">{doc.date}</span>
+                    <span className="text-xs text-muted-foreground/80">{doc.department}</span>
+                    <span className="text-muted-foreground/50">·</span>
+                    <span className="text-xs text-muted-foreground/80 font-mono">{doc.date}</span>
                   </div>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export function AISimilarityEngine() {
                 <span className={`text-[10px] px-2 py-1 rounded-full border font-medium ${classificationColors[doc.classification]}`}>
                   {doc.classification}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-cyan-400 transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-accent transition-colors" />
               </div>
             </div>
 
@@ -139,7 +139,7 @@ export function AISimilarityEngine() {
               {doc.matchReasons.map((reason, i) => (
                 <span
                   key={i}
-                  className="text-[11px] px-2 py-0.5 bg-white/[0.05] text-white/50 rounded-md border border-white/[0.06]"
+                  className="text-[11px] px-2 py-0.5 bg-card/[0.05] text-muted-foreground rounded-md border border-border"
                 >
                   {reason}
                 </span>

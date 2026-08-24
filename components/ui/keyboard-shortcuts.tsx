@@ -72,7 +72,7 @@ export function KeyboardShortcuts() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/40 backdrop-blur-sm"
           onClick={() => setOpen(false)}
         >
           <motion.div
@@ -81,22 +81,22 @@ export function KeyboardShortcuts() {
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg mx-4 rounded-2xl border border-white/[0.08] bg-[#030712]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-lg mx-4 rounded-2xl border border-border bg-popover/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center">
-                  <Keyboard className="w-4 h-4 text-cyan-400" />
+                <div className="w-8 h-8 rounded-lg bg-card/[0.03] border border-border flex items-center justify-center">
+                  <Keyboard className="w-4 h-4 text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Keyboard Shortcuts</h3>
-                  <p className="text-[10px] text-white/30 font-mono">Press ? anytime to toggle</p>
+                  <h3 className="text-sm font-semibold text-foreground">Keyboard Shortcuts</h3>
+                  <p className="text-[10px] text-muted-foreground/70 font-mono">Press ? anytime to toggle</p>
                 </div>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-white/30 hover:text-white/60 hover:bg-white/5 transition-colors"
+                className="p-1.5 rounded-lg text-muted-foreground/70 hover:text-muted-foreground hover:bg-foreground/[0.04] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -110,8 +110,8 @@ export function KeyboardShortcuts() {
                   onClick={() => setFilter(scope)}
                   className={`text-[10px] px-2.5 py-1 rounded-full border transition-all font-mono uppercase tracking-wider
                     ${filter === scope
-                      ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/20"
-                      : "bg-transparent text-white/30 border-white/[0.06] hover:text-white/50 hover:bg-white/5"
+                      ? "bg-accent/10 text-accent border-accent/20"
+                      : "bg-transparent text-muted-foreground/70 border-border hover:text-muted-foreground hover:bg-foreground/[0.04]"
                     }`}
                 >
                   {scope}
@@ -127,22 +127,22 @@ export function KeyboardShortcuts() {
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.02 }}
-                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/[0.02] transition-colors group"
+                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-card/[0.02] transition-colors group"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-white/30 group-hover:text-cyan-400/60 transition-colors">
+                    <span className="text-muted-foreground/70 group-hover:text-accent/60 transition-colors">
                       {shortcut.icon}
                     </span>
-                    <span className="text-[13px] text-white/70">{shortcut.label}</span>
+                    <span className="text-[13px] text-foreground/75">{shortcut.label}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     {shortcut.keys.map((key, j) => (
                       <span key={j} className="flex items-center">
-                        <kbd className="min-w-[24px] h-6 px-1.5 inline-flex items-center justify-center rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] text-white/50 font-mono shadow-sm">
+                        <kbd className="min-w-[24px] h-6 px-1.5 inline-flex items-center justify-center rounded-md bg-card/[0.04] border border-border text-[10px] text-muted-foreground font-mono shadow-sm">
                           {key}
                         </kbd>
                         {j < shortcut.keys.length - 1 && (
-                          <span className="text-white/20 mx-0.5 text-[10px]">+</span>
+                          <span className="text-muted-foreground/50 mx-0.5 text-[10px]">+</span>
                         )}
                       </span>
                     ))}
@@ -152,8 +152,8 @@ export function KeyboardShortcuts() {
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3 border-t border-white/[0.06] bg-white/[0.01]">
-              <p className="text-[10px] text-white/20 text-center font-mono">
+            <div className="px-5 py-3 border-t border-border bg-card/[0.01]">
+              <p className="text-[10px] text-muted-foreground/50 text-center font-mono">
                 E-Sutraधार SIH · Secure Keyboard Navigation
               </p>
             </div>

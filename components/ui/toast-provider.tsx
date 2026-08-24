@@ -28,15 +28,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const icons = {
-    success: <CheckCircle2 className="w-4 h-4 text-emerald-400" />,
-    error: <AlertCircle className="w-4 h-4 text-rose-400" />,
-    info: <Shield className="w-4 h-4 text-cyan-400" />,
+    success: <CheckCircle2 className="w-4 h-4 text-success" />,
+    error: <AlertCircle className="w-4 h-4 text-destructive" />,
+    info: <Shield className="w-4 h-4 text-accent" />,
   }
 
   const borders = {
-    success: "border-emerald-500/20",
-    error: "border-rose-500/20",
-    info: "border-cyan-500/20",
+    success: "border-success/20",
+    error: "border-destructive/20",
+    info: "border-accent/20",
   }
 
   return (
@@ -50,11 +50,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0, x: -20, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -20, scale: 0.95 }}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-[#030712]/95 backdrop-blur-xl border ${borders[t.type]} shadow-lg min-w-[280px]`}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-popover/95 backdrop-blur-xl border ${borders[t.type]} shadow-lg min-w-[280px]`}
             >
               {icons[t.type]}
-              <span className="text-sm text-white/80 flex-1">{t.message}</span>
-              <button onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))} className="text-white/30 hover:text-white/60">
+              <span className="text-sm text-foreground/80 flex-1">{t.message}</span>
+              <button onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))} className="text-muted-foreground/70 hover:text-muted-foreground">
                 <X className="w-3.5 h-3.5" />
               </button>
             </motion.div>

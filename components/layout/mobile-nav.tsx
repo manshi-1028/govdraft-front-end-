@@ -52,7 +52,7 @@ export function MobileNav() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 left-0 flex w-[17rem] max-w-[85vw] flex-col border-r border-white/[0.07] bg-sidebar"
+              className="absolute inset-y-0 left-0 flex w-[17rem] max-w-[85vw] flex-col border-r border-border bg-sidebar"
             >
               <Button
                 variant="ghost"
