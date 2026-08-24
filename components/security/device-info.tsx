@@ -16,7 +16,7 @@ export function DeviceInfo({ session }: { session: Session }) {
 
   return (
     <div className="flex items-center gap-3">
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-white/10 bg-white/[0.05]">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-card/[0.05]">
         <Icon aria-hidden className="size-4 text-muted-foreground" />
       </div>
       <div className="min-w-0 leading-tight">

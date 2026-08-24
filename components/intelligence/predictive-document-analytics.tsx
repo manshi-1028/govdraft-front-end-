@@ -46,10 +46,10 @@ export function PredictiveDocumentAnalytics() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Zap className="w-5 h-5 text-amber-400" />
-          <h3 className="text-lg font-semibold text-white">Predictive Analytics</h3>
+          <Zap className="w-5 h-5 text-warning" />
+          <h3 className="text-lg font-semibold text-foreground">Predictive Analytics</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Model: E-Sutraधार-Prophet v1.2</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">Model: E-Sutraधार-Prophet v1.2</span>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -59,41 +59,41 @@ export function PredictiveDocumentAnalytics() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
-            className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4"
+            className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4"
           >
-            <div className="text-[10px] text-white/30 uppercase tracking-wider mb-2">{p.metric}</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider mb-2">{p.metric}</div>
             <div className="flex items-end gap-2 mb-2">
-              <span className="text-2xl font-bold text-white font-mono">{p.current}</span>
-              <span className="text-xs text-white/40 mb-1">{p.unit}</span>
+              <span className="text-2xl font-bold text-foreground font-mono">{p.current}</span>
+              <span className="text-xs text-muted-foreground/80 mb-1">{p.unit}</span>
               <div className="flex items-center gap-1 ml-auto">
                 {p.trend === "down" ? (
-                  <TrendingDown className="w-4 h-4 text-emerald-400" />
+                  <TrendingDown className="w-4 h-4 text-success" />
                 ) : p.trend === "up" ? (
-                  <TrendingUp className="w-4 h-4 text-amber-400" />
+                  <TrendingUp className="w-4 h-4 text-warning" />
                 ) : null}
-                <span className={`text-sm font-bold font-mono ${p.trend === "down" ? "text-emerald-400" : p.trend === "up" ? "text-amber-400" : "text-white/40"}`}>
+                <span className={`text-sm font-bold font-mono ${p.trend === "down" ? "text-success" : p.trend === "up" ? "text-warning" : "text-muted-foreground/80"}`}>
                   {p.predicted}
                 </span>
-                <span className="text-[10px] text-white/30">pred.</span>
+                <span className="text-[10px] text-muted-foreground/70">pred.</span>
               </div>
             </div>
-            <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-2">
+            <div className="h-1.5 bg-card/[0.06] rounded-full overflow-hidden mb-2">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${p.confidence}%` }}
                 transition={{ duration: 1, delay: 0.3 + i * 0.1 }}
-                className={`h-full rounded-full ${p.confidence >= 85 ? "bg-emerald-500" : p.confidence >= 60 ? "bg-amber-500" : "bg-rose-500"}`}
+                className={`h-full rounded-full ${p.confidence >= 85 ? "bg-success" : p.confidence >= 60 ? "bg-warning" : "bg-destructive"}`}
               />
             </div>
-            <p className="text-[11px] text-white/40 leading-relaxed">{p.insight}</p>
+            <p className="text-[11px] text-muted-foreground/80 leading-relaxed">{p.insight}</p>
           </motion.div>
         ))}
       </div>
 
-      <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4">
+      <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Target className="w-4 h-4 text-rose-400" />
-          <h4 className="text-sm font-medium text-white">Identified Bottlenecks</h4>
+          <Target className="w-4 h-4 text-destructive" />
+          <h4 className="text-sm font-medium text-foreground">Identified Bottlenecks</h4>
         </div>
         <div className="space-y-2">
           {bottlenecks.map((b, i) => (
@@ -103,30 +103,30 @@ export function PredictiveDocumentAnalytics() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
               className={`p-3 rounded-xl border ${
-                b.severity === "critical" ? "bg-rose-500/5 border-rose-500/15" :
-                b.severity === "warning" ? "bg-amber-500/5 border-amber-500/15" :
-                "bg-cyan-500/5 border-cyan-500/15"
+                b.severity === "critical" ? "bg-destructive/5 border-destructive/15" :
+                b.severity === "warning" ? "bg-warning/5 border-warning/15" :
+                "bg-accent/5 border-accent/15"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-sm text-white">{b.stage}</span>
+                <span className="text-sm text-foreground">{b.stage}</span>
                 <span className={`text-xs font-mono font-bold ${
-                  b.severity === "critical" ? "text-rose-400" :
-                  b.severity === "warning" ? "text-amber-400" : "text-cyan-400"
+                  b.severity === "critical" ? "text-destructive" :
+                  b.severity === "warning" ? "text-warning" : "text-accent"
                 }`}>
                   {b.avgDelay} {b.unit}
                 </span>
               </div>
-              <p className="text-[11px] text-white/40">{b.recommendation}</p>
+              <p className="text-[11px] text-muted-foreground/80">{b.recommendation}</p>
             </motion.div>
           ))}
         </div>
       </div>
 
-      <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4">
+      <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-3">
-          <BarChart3 className="w-4 h-4 text-cyan-400" />
-          <h4 className="text-sm font-medium text-white">Document Health Forecast</h4>
+          <BarChart3 className="w-4 h-4 text-accent" />
+          <h4 className="text-sm font-medium text-foreground">Document Health Forecast</h4>
         </div>
         <div className="space-y-2">
           {recentDocs.map((doc, i) => (
@@ -135,24 +135,24 @@ export function PredictiveDocumentAnalytics() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: i * 0.05 }}
-              className="flex items-center justify-between p-2.5 bg-white/[0.04] rounded-xl"
+              className="flex items-center justify-between p-2.5 bg-card/[0.04] rounded-xl"
             >
               <div className="flex items-center gap-3">
-                <FileText className="w-4 h-4 text-white/30" />
+                <FileText className="w-4 h-4 text-muted-foreground/70" />
                 <div>
-                  <div className="text-sm text-white">{doc.title}</div>
-                  <div className="text-[11px] text-white/40">{doc.eta}</div>
+                  <div className="text-sm text-foreground">{doc.title}</div>
+                  <div className="text-[11px] text-muted-foreground/80">{doc.eta}</div>
                 </div>
               </div>
               <div className="text-right">
                 <span className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${
-                  doc.status === "At Risk" ? "bg-rose-500/10 text-rose-400 border-rose-500/20" :
-                  doc.status === "Delayed" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
-                  "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                  doc.status === "At Risk" ? "bg-destructive/10 text-destructive border-destructive/20" :
+                  doc.status === "Delayed" ? "bg-warning/10 text-warning border-warning/20" :
+                  "bg-success/10 text-success border-success/20"
                 }`}>
                   {doc.status}
                 </span>
-                <div className="text-[10px] text-white/30 font-mono mt-1">{doc.confidence}% on-time</div>
+                <div className="text-[10px] text-muted-foreground/70 font-mono mt-1">{doc.confidence}% on-time</div>
               </div>
             </motion.div>
           ))}

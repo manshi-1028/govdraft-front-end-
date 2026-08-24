@@ -1,8 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google'
 import './globals.css'
-import { AuroraBackground } from "@/components/aurora-background"
 import { PageTransition } from "@/components/ui/page-transition";
 import { GovChatAssistant } from "@/components/ui/govchat-assistant";
 import { KeyboardShortcuts } from "@/components/ui/keyboard-shortcuts";
@@ -12,6 +11,12 @@ import { ToastProvider } from "@/components/ui/toast-provider"
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
   display: 'swap',
 })
 
@@ -36,18 +41,19 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#030712',
+  colorScheme: 'light',
+  themeColor: '#faf7f2',
 }
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`bg-[#030712] ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="text-white font-sans antialiased min-h-screen bg-[#030712]">
-        <AuroraBackground />
-        
+    <html
+      lang="en"
+      className={`bg-background ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="text-foreground font-sans antialiased min-h-screen bg-background">
         <ToastProvider>
           <PageTransition>{children}</PageTransition>
           {process.env.NODE_ENV === 'production' && <Analytics />}

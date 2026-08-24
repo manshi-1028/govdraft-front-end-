@@ -23,7 +23,7 @@ export function SessionTable({ sessions, onRevoke }: SessionTableProps) {
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-white/[0.08]">
+            <tr className="border-b border-border">
               {columns.map((column) => (
                 <th
                   key={column.key}

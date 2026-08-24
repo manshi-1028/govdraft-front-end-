@@ -4,10 +4,12 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -24,12 +26,13 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-gold: var(--gold);
+  --color-hover: var(--hover);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-brand-alt: var(--brand-alt);
-  --color-aurora: var(--aurora);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-border: var(--sidebar-border);
@@ -44,45 +47,51 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --background: #030712;
-  --foreground: #e8ecf5;
+  /* Warm light luxury palette */
+  --background: #faf7f2;
+  --foreground: #3d2b1f;
 
-  --card: #0a1020;
-  --card-foreground: #e8ecf5;
-  --popover: #0b1222;
-  --popover-foreground: #e8ecf5;
+  --surface: #f5f0e8;
+  --card: #f5f0e8;
+  --card-foreground: #3d2b1f;
+  --popover: #fffdf9;
+  --popover-foreground: #3d2b1f;
 
-  --primary: #06b6d4;
-  --primary-foreground: #04121a;
-  --secondary: #131a2b;
-  --secondary-foreground: #e8ecf5;
+  --primary: #3d2b1f;
+  --primary-foreground: #faf7f2;
 
-  --muted: #0e1524;
-  --muted-foreground: #8b95ab;
+  --secondary: #efe8dc;
+  --secondary-foreground: #3d2b1f;
 
-  --accent: #7c3aed;
-  --accent-foreground: #f4f0ff;
+  --muted: #f1eae0;
+  --muted-foreground: #8c7b6b;
 
-  --destructive: #ef4444;
-  --destructive-foreground: #fff1f1;
-  --success: #22c55e;
-  --warning: #f59e0b;
+  --accent: #a08060;
+  --accent-foreground: #fffdf9;
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: #06b6d4;
+  --gold: #c9b18a;
+  --hover: #8b6f4e;
 
-  --brand: #06b6d4;
-  --brand-alt: #7c3aed;
-  --aurora: #f43f5e;
+  /* Muted semantic hues, with errors kept punchy for real alerts */
+  --success: #6f8659;
+  --warning: #b0793a;
+  --destructive: #b4472f;
+  --destructive-foreground: #fffdf9;
 
-  --sidebar: #050a16;
-  --sidebar-foreground: #e8ecf5;
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-accent: #101728;
-  --sidebar-accent-foreground: #e8ecf5;
+  --border: #e8e0d5;
+  --input: #e8e0d5;
+  --ring: #a08060;
+
+  --brand: #a08060;
+  --brand-alt: #c9b18a;
+
+  --sidebar: #f5f0e8;
+  --sidebar-foreground: #3d2b1f;
+  --sidebar-border: #e8e0d5;
+  --sidebar-accent: #ebe3d6;
+  --sidebar-accent-foreground: #3d2b1f;
 
   --radius: 0.75rem;
 }
@@ -93,38 +102,51 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
   ::selection {
-    background: color-mix(in oklab, var(--brand) 35%, transparent);
+    background: color-mix(in oklab, var(--gold) 55%, transparent);
+    color: var(--foreground);
   }
 }
 
+/* Editorial display type for headings */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
 @utility panel {
-  background-color: color-mix(in oklab, white 5%, transparent);
-  border: 1px solid color-mix(in oklab, white 10%, transparent);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 1rem;
-  backdrop-filter: blur(24px);
+
   box-shadow:
-    inset 0 1px 0 0 color-mix(in oklab, white 8%, transparent),
-    0 1px 2px 0 rgb(0 0 0 / 0.4),
-    0 16px 40px -24px rgb(0 0 0 / 0.7);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+    0 1px 2px 0 rgb(61 43 31 / 0.04),
+    0 12px 32px -20px rgb(61 43 31 / 0.14);
 }
 
 @utility gradient-brand {
-  background-image: linear-gradient(100deg, var(--brand), var(--brand-alt));
+  background-image: linear-gradient(100deg, var(--accent), var(--gold));
 }
 
 @utility grid-lines {
   background-image: linear-gradient(
       to right,
-      color-mix(in oklab, white 1.5%, transparent) 1px,
+      color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, color-mix(in oklab, white 1.5%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 64px 64px;
 }
 
@@ -136,13 +158,11 @@
 
   &:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--brand) 35%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
     box-shadow:
-      inset 0 1px 0 0 color-mix(in oklab, white 8%, transparent),
-      0 1px 2px 0 rgb(0 0 0 / 0.4),
-      0 18px 44px -24px rgb(0 0 0 / 0.7),
-      0 0 0 1px color-mix(in oklab, var(--brand) 14%, transparent),
-      0 0 24px -6px color-mix(in oklab, var(--brand) 30%, transparent);
+      inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+      0 2px 4px 0 rgb(61 43 31 / 0.05),
+      0 18px 40px -22px rgb(61 43 31 / 0.22);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -150,27 +170,4 @@
       transform: none;
     }
   }
-}
-
-/* Add these to your app/globals.css or app/layout.css */
-
-@keyframes aurora-purple {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  33% { transform: translate(40px, -30px) scale(1.1); opacity: 0.4; }
-  66% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.45; }
-  100% { transform: translate(30px, -10px) scale(1.05); opacity: 0.35; }
-}
-
-@keyframes aurora-cyan {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  33% { transform: translate(-50px, 20px) scale(1.15); opacity: 0.3; }
-  66% { transform: translate(30px, -40px) scale(0.9); opacity: 0.35; }
-  100% { transform: translate(-20px, 10px) scale(1.1); opacity: 0.25; }
-}
-
-@keyframes aurora-rose {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-  33% { transform: translate(60px, -20px) scale(1.2); opacity: 0.25; }
-  66% { transform: translate(-40px, 30px) scale(0.85); opacity: 0.3; }
-  100% { transform: translate(20px, -30px) scale(1.05); opacity: 0.2; }
 }

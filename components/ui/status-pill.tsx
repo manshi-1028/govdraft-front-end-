@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger'
 
 const toneStyles: Record<Tone, string> = {
-  neutral: 'border-white/10 bg-white/5 text-muted-foreground',
+  neutral: 'border-border bg-foreground/[0.04] text-muted-foreground',
   brand: 'border-primary/25 bg-primary/10 text-primary',
   success: 'border-success/25 bg-success/10 text-success',
   warning: 'border-warning/25 bg-warning/10 text-warning',

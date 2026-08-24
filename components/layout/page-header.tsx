@@ -12,7 +12,7 @@ export function PageHeader({ title, subtitle, meta, actions }: PageHeaderProps) 
     <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-xl">
         {meta ? <div className="mb-4 flex flex-wrap items-center gap-2">{meta}</div> : null}
-        <h1 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
+        <h1 className="display text-3xl text-balance text-foreground sm:text-[2.125rem]">
           {title}
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-pretty text-muted-foreground">{subtitle}</p>

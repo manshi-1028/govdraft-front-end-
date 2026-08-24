@@ -35,8 +35,8 @@ export default function IntelligencePage() {
         className="mb-8"
       >
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2 bg-violet-500/10 rounded-xl border border-violet-500/20">
-            <Brain className="w-6 h-6 text-violet-400" />
+          <div className="p-2 bg-gold/10 rounded-xl border border-gold/20">
+            <Brain className="w-6 h-6 text-hover" />
           </div>
           <div>
             <h1 className="text-2xl font-bold">Sutraधार Intelligence Center</h1>

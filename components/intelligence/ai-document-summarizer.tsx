@@ -20,11 +20,11 @@ const mockSummary: SummarySection[] = [
 ];
 
 const sectionConfig = {
-  overview: { icon: <FileText className="w-4 h-4" />, color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20", label: "Overview" },
-  key_point: { icon: <Lightbulb className="w-4 h-4" />, color: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/20", label: "Key Point" },
-  action_item: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20", label: "Action Item" },
-  risk: { icon: <AlertCircle className="w-4 h-4" />, color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20", label: "Risk Alert" },
-  deadline: { icon: <Clock className="w-4 h-4" />, color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20", label: "Deadline" },
+  overview: { icon: <FileText className="w-4 h-4" />, color: "text-accent", bg: "bg-accent/10", border: "border-accent/20", label: "Overview" },
+  key_point: { icon: <Lightbulb className="w-4 h-4" />, color: "text-hover", bg: "bg-gold/10", border: "border-gold/20", label: "Key Point" },
+  action_item: { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-success", bg: "bg-success/10", border: "border-success/20", label: "Action Item" },
+  risk: { icon: <AlertCircle className="w-4 h-4" />, color: "text-destructive", bg: "bg-destructive/10", border: "border-destructive/20", label: "Risk Alert" },
+  deadline: { icon: <Clock className="w-4 h-4" />, color: "text-warning", bg: "bg-warning/10", border: "border-warning/20", label: "Deadline" },
 };
 
 const docStats = {
@@ -43,10 +43,10 @@ export function AIDocumentSummarizer() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-cyan-400" />
-          <h3 className="text-lg font-semibold text-white">AI Document Summarizer</h3>
+          <Sparkles className="w-5 h-5 text-accent" />
+          <h3 className="text-lg font-semibold text-foreground">AI Document Summarizer</h3>
         </div>
-        <span className="text-xs text-white/40 font-mono">Document: DEF-PROC-2024-AMENDMENT</span>
+        <span className="text-xs text-muted-foreground/80 font-mono">Document: DEF-PROC-2024-AMENDMENT</span>
       </div>
 
       <div className="grid grid-cols-3 gap-2">
@@ -60,37 +60,37 @@ export function AIDocumentSummarizer() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-3 text-center"
+            className="bg-card/[0.03] border border-border rounded-xl p-3 text-center"
           >
-            <div className="flex items-center justify-center gap-1 text-white/30 mb-1">
+            <div className="flex items-center justify-center gap-1 text-muted-foreground/70 mb-1">
               {stat.icon}
               <span className="text-[10px] uppercase tracking-wider">{stat.label}</span>
             </div>
-            <div className="text-lg font-bold text-white font-mono">{stat.value}</div>
+            <div className="text-lg font-bold text-foreground font-mono">{stat.value}</div>
           </motion.div>
         ))}
       </div>
 
       <div className="flex gap-2">
-        <div className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded-xl p-3 flex items-center gap-3">
-          <BarChart3 className="w-4 h-4 text-violet-400" />
+        <div className="flex-1 bg-card/[0.03] border border-border rounded-xl p-3 flex items-center gap-3">
+          <BarChart3 className="w-4 h-4 text-hover" />
           <div>
-            <div className="text-[10px] text-white/30 uppercase tracking-wider">Complexity</div>
-            <div className="text-sm font-medium text-violet-400">{docStats.complexity}</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">Complexity</div>
+            <div className="text-sm font-medium text-hover">{docStats.complexity}</div>
           </div>
         </div>
-        <div className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded-xl p-3 flex items-center gap-3">
-          <div className="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-500/30" />
+        <div className="flex-1 bg-card/[0.03] border border-border rounded-xl p-3 flex items-center gap-3">
+          <div className="w-4 h-4 rounded-full bg-warning/20 border border-warning/30" />
           <div>
-            <div className="text-[10px] text-white/30 uppercase tracking-wider">Sentiment</div>
-            <div className="text-sm font-medium text-amber-400">{docStats.sentiment}</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">Sentiment</div>
+            <div className="text-sm font-medium text-warning">{docStats.sentiment}</div>
           </div>
         </div>
-        <div className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded-xl p-3 flex items-center gap-3">
-          <div className="text-sm font-bold text-cyan-400 font-mono">{docStats.entities}</div>
+        <div className="flex-1 bg-card/[0.03] border border-border rounded-xl p-3 flex items-center gap-3">
+          <div className="text-sm font-bold text-accent font-mono">{docStats.entities}</div>
           <div>
-            <div className="text-[10px] text-white/30 uppercase tracking-wider">Named Entities</div>
-            <div className="text-sm font-medium text-white/60">Detected</div>
+            <div className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">Named Entities</div>
+            <div className="text-sm font-medium text-muted-foreground">Detected</div>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ export function AIDocumentSummarizer() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: index * 0.08 }}
-              className={`bg-white/[0.03] backdrop-blur-xl border rounded-2xl p-4 cursor-pointer hover:bg-white/[0.05] transition-all ${config.border}`}
+              className={`bg-card/[0.03] backdrop-blur-xl border rounded-2xl p-4 cursor-pointer hover:bg-card/[0.05] transition-all ${config.border}`}
             >
               <div className="flex items-start gap-3">
                 <div className={`p-1.5 rounded-lg ${config.bg} ${config.color} shrink-0 mt-0.5`}>
@@ -113,20 +113,20 @@ export function AIDocumentSummarizer() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <span className={`text-[10px] font-bold uppercase tracking-wider ${config.color}`}>{config.label}</span>
-                    <div className="flex-1 h-1 bg-white/[0.06] rounded-full overflow-hidden max-w-[80px]">
+                    <div className="flex-1 h-1 bg-card/[0.06] rounded-full overflow-hidden max-w-[80px]">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${section.confidence}%` }}
                         transition={{ duration: 0.8, delay: 0.2 + index * 0.1 }}
                         className={`h-full rounded-full ${
-                          section.confidence >= 95 ? "bg-emerald-500" :
-                          section.confidence >= 85 ? "bg-cyan-500" : "bg-amber-500"
+                          section.confidence >= 95 ? "bg-success" :
+                          section.confidence >= 85 ? "bg-accent" : "bg-warning"
                         }`}
                       />
                     </div>
-                    <span className="text-[10px] text-white/30 font-mono">{section.confidence}%</span>
+                    <span className="text-[10px] text-muted-foreground/70 font-mono">{section.confidence}%</span>
                   </div>
-                  <p className="text-sm text-white/70 leading-relaxed">{section.content}</p>
+                  <p className="text-sm text-foreground/75 leading-relaxed">{section.content}</p>
                 </div>
               </div>
             </motion.div>
@@ -134,9 +134,9 @@ export function AIDocumentSummarizer() {
         })}
       </div>
 
-      <div className="flex items-center gap-2 p-3 bg-cyan-500/5 border border-cyan-500/15 rounded-xl">
-        <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
-        <p className="text-xs text-cyan-400/70">
+      <div className="flex items-center gap-2 p-3 bg-accent/5 border border-accent/15 rounded-xl">
+        <Sparkles className="w-4 h-4 text-accent shrink-0" />
+        <p className="text-xs text-accent/70">
           AI confidence score: <span className="font-mono font-bold">94.8%</span> — Summary generated using E-Sutraधार NLP engine. Always verify critical details.
         </p>
       </div>

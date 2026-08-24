@@ -78,30 +78,30 @@ export function ActiveSessionsInteractive() {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/70" />
           <input type="text" placeholder="Search sessions..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white/[0.05] border border-white/[0.1] rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-cyan-500/50 transition-all" />
+            className="w-full bg-card/[0.05] border border-border rounded-xl py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-accent/50 transition-all" />
           {searchQuery && (
-            <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60">
+            <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-muted-foreground">
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
         <button onClick={handleLogoutAll}
-          className="flex items-center gap-2 px-4 py-2.5 border border-white/[0.1] rounded-xl text-sm text-white/70 hover:text-white hover:bg-white/[0.05] hover:border-red-500/30 transition-all">
+          className="flex items-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm text-foreground/75 hover:text-foreground hover:bg-card/[0.05] hover:border-destructive/30 transition-all">
           <LogOut className="w-4 h-4" /> Logout all other devices
         </button>
       </div>
 
-      <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+      <div className="bg-card/[0.03] backdrop-blur-xl border border-border rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/[0.06]">
+              <tr className="border-b border-border">
                 {[{ key: "device" as keyof Session, label: "Device" }, { key: "sessionFamilyId" as keyof Session, label: "Session Family ID" }, { key: "createdAt" as keyof Session, label: "Created At" }, { key: "lastActive" as keyof Session, label: "Last Active" }, { key: "status" as keyof Session, label: "Status" }, { key: "id" as keyof Session, label: "Action" }].map((col) => (
                   <th key={String(col.key)} onClick={() => col.key !== "id" && handleSort(col.key)}
-                    className="text-left px-6 py-4 text-[11px] font-medium text-white/40 uppercase tracking-wider cursor-pointer hover:text-white/60 transition-colors select-none">
-                    <div className="flex items-center gap-1">{col.label}{col.key !== "id" && <ArrowUpDown className={`w-3 h-3 ${sortBy === col.key ? "text-cyan-400" : ""}`} />}</div>
+                    className="text-left px-6 py-4 text-[11px] font-medium text-muted-foreground/80 uppercase tracking-wider cursor-pointer hover:text-muted-foreground transition-colors select-none">
+                    <div className="flex items-center gap-1">{col.label}{col.key !== "id" && <ArrowUpDown className={`w-3 h-3 ${sortBy === col.key ? "text-accent" : ""}`} />}</div>
                   </th>
                 ))}
               </tr>
@@ -111,27 +111,27 @@ export function ActiveSessionsInteractive() {
                 {sortedSessions.map((session, index) => (
                   <motion.tr key={session.id} layout initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -100, transition: { duration: 0.3 } }}
                     transition={{ delay: index * 0.05, duration: 0.3 }}
-                    className={`border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors ${session.isCurrentDevice ? "border-l-2 border-l-cyan-500/60 bg-cyan-500/[0.03]" : ""}`}>
+                    className={`border-b border-border hover:bg-card/[0.03] transition-colors ${session.isCurrentDevice ? "border-l-2 border-l-cyan-500/60 bg-accent/[0.03]" : ""}`}>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center text-white/50">{getDeviceIcon(session.browser)}</div>
+                        <div className="w-9 h-9 rounded-lg bg-card/[0.06] flex items-center justify-center text-muted-foreground">{getDeviceIcon(session.browser)}</div>
                         <div>
-                          <div className="text-sm font-medium text-white">{session.device}</div>
-                          <div className="text-[11px] text-white/40 uppercase tracking-wider">{session.os}</div>
-                          {session.isCurrentDevice && <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-medium text-cyan-400 bg-cyan-500/10 rounded-full border border-cyan-500/20">This Device</span>}
+                          <div className="text-sm font-medium text-foreground">{session.device}</div>
+                          <div className="text-[11px] text-muted-foreground/80 uppercase tracking-wider">{session.os}</div>
+                          {session.isCurrentDevice && <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-medium text-accent bg-accent/10 rounded-full border border-accent/20">This Device</span>}
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4"><code className="text-xs text-white/50 font-mono">{session.sessionFamilyId.slice(0, 12)}...</code></td>
-                    <td className="px-6 py-4 text-sm text-white/60">{session.createdAt}</td>
-                    <td className="px-6 py-4 text-sm text-white/60">{session.lastActive}</td>
-                    <td className="px-6 py-4"><div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /><span className="text-sm text-white/60">Active</span></div></td>
+                    <td className="px-6 py-4"><code className="text-xs text-muted-foreground font-mono">{session.sessionFamilyId.slice(0, 12)}...</code></td>
+                    <td className="px-6 py-4 text-sm text-muted-foreground">{session.createdAt}</td>
+                    <td className="px-6 py-4 text-sm text-muted-foreground">{session.lastActive}</td>
+                    <td className="px-6 py-4"><div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-success" /><span className="text-sm text-muted-foreground">Active</span></div></td>
                     <td className="px-6 py-4">
                       {session.isCurrentDevice ? (
-                        <span className="text-xs text-white/30">This Device</span>
+                        <span className="text-xs text-muted-foreground/70">This Device</span>
                       ) : (
                         <button onClick={() => handleRevoke(session.id)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all border border-transparent hover:border-red-500/20">
+                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-all border border-transparent hover:border-destructive/20">
                           <X className="w-3 h-3" /> Revoke
                         </button>
                       )}
@@ -142,7 +142,7 @@ export function ActiveSessionsInteractive() {
             </tbody>
           </table>
         </div>
-        {sortedSessions.length === 0 && <div className="py-12 text-center text-white/30 text-sm">No sessions found matching your search.</div>}
+        {sortedSessions.length === 0 && <div className="py-12 text-center text-muted-foreground/70 text-sm">No sessions found matching your search.</div>}
       </div>
     </div>
   );

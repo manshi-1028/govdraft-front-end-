@@ -34,7 +34,7 @@ export function AuditEvent({ event, isLast }: AuditEventProps) {
           aria-hidden
         />
         {!isLast ? (
-          <span className="mt-1 w-px flex-1 bg-white/10" aria-hidden />
+          <span className="mt-1 w-px flex-1 bg-foreground/[0.07]" aria-hidden />
         ) : null}
       </div>
 

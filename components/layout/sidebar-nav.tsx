@@ -32,7 +32,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                   'group relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors',
                   isActive
                     ? 'border border-primary/20 bg-linear-100 from-primary/16 to-accent/16 text-foreground'
-                    : 'border border-transparent text-muted-foreground hover:bg-white/[0.04] hover:text-foreground',
+                    : 'border border-transparent text-muted-foreground hover:bg-card/[0.04] hover:text-foreground',
                 )}
               >
                 {isActive ? (
@@ -50,7 +50,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                 />
                 <span className="truncate">{item.label}</span>
                 {item.badge ? (
-                  <span className="ml-auto rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  <span className="ml-auto rounded border border-border bg-foreground/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                     {item.badge}
                   </span>
                 ) : null}
